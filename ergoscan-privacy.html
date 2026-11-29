@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ErgoScan Privacy Policy</title>
+<meta name="description" content="How the ErgoScan iOS app handles your data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1d12b5;
+    --ink: #0a0a0a;
+    --muted: #555;
+    --line: #e4e4e4;
+    --bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --blue: #8f88ff; --ink: #f2f2f2; --muted: #b0b0b0; --line: #2c2c2c; --bg: #0e0e0e; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.65 "DM Sans", system-ui, -apple-system, sans-serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 80px; }
+  .app { color: var(--blue); font-weight: 700; letter-spacing: .02em; margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 6vw, 40px); line-height: 1.15; margin: 0 0 8px; }
+  .date { color: var(--muted); margin: 0 0 40px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 22px; margin: 0 0 12px; }
+  a { color: var(--blue); }
+  .summary { background: color-mix(in srgb, var(--blue) 8%, transparent); border-radius: 14px; padding: 20px 22px; }
+  .summary p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="app">ErgoScan</p>
+  <h1>Privacy Policy</h1>
+  <p class="date">Effective November 29, 2026</p>
+
+  <div class="summary">
+    <p><strong>In short:</strong> ErgoScan has no accounts, ads, analytics or tracking. Your camera is used only for live AR measurement and no photos are saved or sent. To create your feedback, the app sends your desk measurements and questionnaire answers to an AI service. Nothing that identifies you is included.</p>
+  </div>
+
+  <h2>Who we are</h2>
+  <p>ErgoScan is an iOS app created by Interaction Design students at George Brown Polytechnic in Toronto. It helps you check your desk setup using augmented reality (AR) and gives ergonomic feedback.</p>
+
+  <h2>Camera</h2>
+  <p>ErgoScan asks for camera access so it can show your workspace and measure distances in AR. The camera feed is processed on your device in real time. ErgoScan does not save photos or video and does not send camera images anywhere.</p>
+
+  <h2>Information sent to create your feedback</h2>
+  <p>When you finish a measurement, the app sends the following to our server so an AI model can write your ergonomic assessment:</p>
+  <ul>
+    <li>Your AR measurements (viewing height, desk depth and keyboard distance, in centimetres)</li>
+    <li>Your answers to the posture questions (wrist position while typing and using a mouse)</li>
+    <li>The workspace name you entered</li>
+  </ul>
+  <p>This request goes through a server function hosted by <a href="https://supabase.com/privacy">Supabase</a>, which passes it to <a href="https://openai.com/policies/privacy-policy">OpenAI</a> to generate the response. We do not include your name, email, location, device identifiers or images. Please don't type personal information into the workspace name.</p>
+  <p>We do not store these requests in a database. Supabase and OpenAI may keep limited technical logs for security and abuse monitoring under their own policies. Under OpenAI's API terms, data sent through the API is not used to train their models by default.</p>
+
+  <h2>Information stored on your device</h2>
+  <p>Your scan results and app settings (such as units and light/dark mode) are kept only on your iPhone. They are not uploaded or backed up by ErgoScan. Deleting the app removes them.</p>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>No accounts or sign-in</li>
+    <li>No advertising, analytics or third-party tracking</li>
+    <li>No selling or sharing of your data for marketing</li>
+    <li>No access to your location, contacts or photo library</li>
+  </ul>
+
+  <h2>TestFlight</h2>
+  <p>If you install ErgoScan through Apple's TestFlight, Apple may share crash reports, device information and any feedback you choose to send with us. This is covered by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+
+  <h2>Health information</h2>
+  <p>ErgoScan gives general ergonomic guidance. It is not a medical device and does not replace advice from a healthcare professional.</p>
+
+  <h2>Children</h2>
+  <p>ErgoScan is not directed at children under 13 and does not knowingly collect information from them.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we will update this page and the date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy? Email <a href="mailto:suji.shin.ca@gmail.com">suji.shin.ca@gmail.com</a>.</p>
+</main>
+</body>
+</html>
