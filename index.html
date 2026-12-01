@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=SUJI&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter+Tight:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=TikTok+Sans:wght@600;700;800&display=swap">
 <style>
-:root{--maxw:1240px;--f:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;--black:#0a0a0a;--white:#ffffff;--y:#fff70d;--blue:#1d12b5;--pink:#ff4ba7;--soft:#6b6b6b;--beat:.42s;color-scheme:light}
+:root{--maxw:1240px;--hover:.2s;--ease-out:cubic-bezier(.23,1,.32,1);--vw:100vw;--f:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;--black:#0a0a0a;--white:#ffffff;--y:#fff70d;--blue:#1d12b5;--pink:#ff4ba7;--soft:#6b6b6b;--beat:.42s;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--white);color:var(--black);font-family:var(--f);overflow-x:hidden}
 .in{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative}
@@ -21,9 +21,10 @@ nav a,nav button{color:#fff;text-decoration:none;font:inherit;background:none;bo
 nav .lg{font-family:'Unbounded','TikTok Sans',Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;letter-spacing:.01em;line-height:1} /* SUJI as a logo: Unbounded, only these four letters are loaded */
 nav .r{display:flex;gap:6px;color:#fff}nav a:hover,nav button:hover{color:var(--y)}nav a.lg:hover{color:var(--pink)} /* the SUJI logo turns pink, the menu links stay yellow */
 nav{max-width:var(--maxw);margin:0 auto}
-@media(max-width:480px){nav{font-size:12px;gap:8px}nav a.lg{white-space:nowrap}nav .r>a,nav .r>button{padding-left:5px;padding-right:5px}} /* four menu items + logo fit on one line on phones */nav a.lg{padding-left:0}@media(min-width:900px){nav{padding-top:28px}nav .r{gap:22px}}
+@media(max-width:480px){nav{font-size:12px;gap:8px}nav a.lg{white-space:nowrap}nav .r>a,nav .r>button{padding-left:5px;padding-right:5px}} /* four menu items + logo fit on one line on phones */nav a.lg{padding-left:0}@media(min-width:900px){nav{padding-top:28px;font-size:15px}nav .r{gap:22px}}
 .hero .in{min-height:100svh;display:flex;flex-direction:column}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+#hero{touch-action:pan-y}body.bgdrag,body.bgdrag *{user-select:none;-webkit-user-select:none}
 .txt{position:relative;z-index:2;margin-top:auto;padding-bottom:clamp(100px,17vh,190px);pointer-events:none}
 @media(max-width:700px){.txt{padding-bottom:190px}.lit{margin-top:32px}}
 .hi{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
@@ -37,7 +38,7 @@ h1{margin:0;font-weight:600;line-height:.88;letter-spacing:-.025em;font-size:cla
 @keyframes bob{50%{transform:translateY(4px)}}
 .tuner{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:40px;z-index:30;width:310px;padding:18px 20px 16px;border-radius:28px;background:rgba(255,255,255,.97);border:1px solid #fff;box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.6),0 18px 50px rgba(8,0,90,.35);overflow:hidden;display:flex;flex-direction:column;gap:8px;color:#0a0a0a}
 .tuner>*{position:relative}
-.tuner{left:50%;right:auto;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));transition:transform var(--beat) cubic-bezier(.7,0,.2,1),opacity var(--beat);overflow:visible;width:min(250px,calc(100% - 32px));padding:12px 16px;display:grid;grid-template-columns:1fr;grid-template-areas:"mid";align-items:center;gap:14px;flex-direction:initial;border-radius:22px}
+.tuner{left:50%;right:auto;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));transition:transform var(--beat) var(--ease-out),opacity var(--beat);overflow:visible;width:min(250px,calc(100% - 32px));padding:12px 16px;display:grid;grid-template-columns:1fr;grid-template-areas:"mid";align-items:center;gap:14px;flex-direction:initial;border-radius:22px}
 .knob{grid-area:knob}.mid{grid-area:mid;display:flex;flex-direction:column;gap:8px;min-width:0}.mid{gap:4px}.mid .gauge{height:60px;width:200px;max-width:100%;align-self:center}.mid .tk{height:60px}.mid .needle{height:52px}.mid .tt{font-size:12px}.mid .tb{font-size:12px}.mid .fs{font-size:9px}.mid .tk::before{height:6px}.mid .tk.m::before{height:12px}.mid .pivot{width:12px;height:12px;margin-left:-6px;bottom:-5px}
 .key{font:inherit;font-weight:600;font-size:24px;line-height:1;color:#0a0a0a;background:#fff;border:1px solid rgba(10,10,10,.14);border-radius:16px;width:64px;height:64px;cursor:pointer;box-shadow:0 3px 0 rgba(10,10,10,.2);transition:transform .08s,box-shadow .08s;touch-action:manipulation;user-select:none}
 .key:active{transform:translateY(3px);box-shadow:0 0 0 rgba(10,10,10,.2)}
@@ -47,7 +48,7 @@ h1{margin:0;font-weight:600;line-height:.88;letter-spacing:-.025em;font-size:cla
 body.thide .tuner{transform:translate(-50%,calc(100% + 60px));opacity:0;pointer-events:none}
 .thide-btn{position:absolute;top:-10px;right:-8px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(10,10,10,.15);background:#fff;color:#0a0a0a;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 0 rgba(10,10,10,.15)}
 .thide-btn svg{width:14px;height:14px}
-.tshow{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;transform:translate(-50%,40px);opacity:0;pointer-events:none;transition:transform var(--beat) cubic-bezier(.7,0,.2,1),opacity var(--beat);font:inherit;font-weight:600;font-size:13px;color:#0a0a0a;background:rgba(255,255,255,.95);border:1px solid #fff;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 8px 30px rgba(8,0,90,.3)}
+.tshow{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;transform:translate(-50%,40px);opacity:0;pointer-events:none;transition:transform var(--beat) var(--ease-out),opacity var(--beat);font:inherit;font-weight:600;font-size:13px;color:#0a0a0a;background:rgba(255,255,255,.95);border:1px solid #fff;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 8px 30px rgba(8,0,90,.3)}
 body.thide .tshow{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .mid .tb{justify-content:flex-end}
 .tt{display:flex;justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:.04em}
@@ -61,8 +62,8 @@ body.thide .tshow{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .tb{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
 .lamp{width:10px;height:10px;border-radius:50%;background:rgba(10,10,10,.18);transition:background var(--beat),box-shadow var(--beat)}
 .lamp.on{background:var(--y);box-shadow:0 0 0 2px #0a0a0a,0 0 12px var(--y)}
-.snd{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background var(--beat),color var(--beat),border-color var(--beat),transform var(--beat)}
-.snd:hover{transform:scale(1.08)}
+.snd{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background var(--hover),color var(--hover),border-color var(--hover),transform var(--hover) var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.snd:hover{transform:scale(1.08)}}
 .snd[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#000}
 .snd .wv{display:none}.snd[aria-pressed=true] .wv{display:block}.snd[aria-pressed=true] .mt{display:none}
 .hint{font-size:12px;color:rgba(10,10,10,.6)}
@@ -90,7 +91,7 @@ body.thide .tshow{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .end h3 span{background:var(--y);padding:0 .08em}
 .end p{margin:20px 0 0;font-size:16px;display:flex;gap:24px;flex-wrap:wrap}.end a{color:inherit}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.tuner{width:calc(100% - 32px);gap:12px}.txt{padding-bottom:170px}}
-.snd.corner{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;width:48px;height:48px;border-width:1.5px;background:#fff;border-color:#0a0a0a;color:#0a0a0a;box-shadow:0 8px 30px rgba(8,0,90,.3)}.snd.corner:hover{transform:scale(1.08)}.snd.corner[aria-pressed=true]{background:var(--y);border-color:#0a0a0a}@media(max-width:700px){.snd.corner{display:none}}
+.snd.corner{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;width:48px;height:48px;border-width:1.5px;background:#fff;border-color:#0a0a0a;color:#0a0a0a;box-shadow:0 8px 30px rgba(8,0,90,.3)}.snd.corner[aria-pressed=true]{background:var(--y);border-color:#0a0a0a}@media(max-width:700px){.snd.corner{display:none}}
 nav .nsnd i{font-style:normal}
 .meet{background:transparent;color:#0a0a0a;padding-block:clamp(56px,10vh,110px)}
 .meet .pill{color:#0a0a0a;border:1.5px solid #0a0a0a}.meet .pill:hover{background:var(--y)}
@@ -98,8 +99,8 @@ nav .nsnd i{font-style:normal}
 .meet p{color:var(--pink);margin:0;font-weight:400;letter-spacing:-.02em;line-height:.95;font-size:clamp(26px,3.6vw,52px);max-width:14em}
 /* outlines scale with the text (capped at the desktop width), so phones get a thinner outline; on phones the pink line is a bit bolder so it reads */
 @media(max-width:899px){.meet p{font-weight:500}}
-.pill{display:inline-flex;align-items:center;gap:.4em;background:transparent;color:var(--y);border:2px solid var(--y);text-decoration:none;font-weight:500;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;padding:.62em 1.25em;border-radius:999px;transition:background var(--beat),color var(--beat),transform var(--beat) cubic-bezier(.2,.8,.2,1)}
-.pill span{display:inline-block;transition:transform var(--beat) cubic-bezier(.2,.8,.2,1)}.pill:hover{background:var(--y);color:#0a0a0a}.pill:hover span{transform:translateX(5px)}
+.pill{display:inline-flex;align-items:center;gap:.4em;background:transparent;color:var(--y);border:2px solid var(--y);text-decoration:none;font-weight:500;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;padding:.62em 1.25em;border-radius:999px;transition:background var(--hover),color var(--hover),transform .16s var(--ease-out)}
+.pill span{display:inline-block;transition:transform var(--beat) cubic-bezier(.2,.8,.2,1)}.pill:hover{background:var(--y);color:#0a0a0a}@media(hover:hover) and (pointer:fine){.pill:hover span{transform:translateX(5px)}}
 .ab{background:var(--blue);color:#fff;position:relative;padding-block:0 clamp(64px,10vh,110px)}
 .ab .in{padding-top:clamp(96px,14vh,150px)}
 .abg{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
@@ -113,7 +114,7 @@ nav .nsnd i{font-style:normal}
 .xp h2 span{background:var(--y);padding:.2em .9em;border-radius:999px;border:1px solid #0a0a0a}
 #cv{filter:blur(1.1px)}
 .lit{text-wrap:pretty}
-.seew{display:inline-block;margin:clamp(22px,3vh,32px) 0 0;font:500 clamp(15px,1.2vw,18px)/1 var(--f);letter-spacing:-.01em;color:rgba(255,255,255,.75);text-decoration:none;pointer-events:auto;transition:color .2s}.seew:hover{color:var(--y)} /* clickable: people tried to click it, so it now slides the work section up like the scroll snap */.seew span{display:inline-block;margin-left:4px;animation:cueb 1.8s ease-in-out infinite}@keyframes cueb{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){.seew span{animation:none}}
+.seew{display:inline-block;margin:clamp(22px,3vh,32px) 0 0;padding:.62em 1.15em .6em;border:1.5px solid #fff;border-radius:999px;font:500 clamp(15px,1.25vw,19px)/1 var(--f);letter-spacing:-.01em;color:#fff;text-decoration:none;pointer-events:auto;transition:color var(--hover),background-color var(--hover),border-color var(--hover),transform .16s var(--ease-out)}.seew:hover{color:#0a0a0a;background:var(--y);border-color:#0a0a0a} /* thin white pill so the way to the work reads on the first screen (critique 2026-11-30); hover fills yellow like Meet Suji */ /* clickable: people tried to click it, so it now slides the work section up like the scroll snap */.seew span{display:inline-block;margin-left:4px;animation:cueb 1.8s ease-in-out infinite}@keyframes cueb{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){.seew span{animation:none}}
 @keyframes hgl{0%,100%{box-shadow:inset 0 1px 0 #fff,0 14px 40px rgba(8,0,90,.4),0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:inset 0 1px 0 #fff,0 14px 40px rgba(8,0,90,.4),0 0 0 2px rgba(255,255,255,.22),0 0 28px 4px rgba(255,255,255,.3)}}
 @keyframes hbk{0%,100%{opacity:1;color:#3a3f45}50%{opacity:1;color:#0a0a0a}}
 @keyframes hpl{0%{box-shadow:0 8px 30px rgba(8,0,90,.3),0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 8px 30px rgba(8,0,90,.3),0 0 0 14px rgba(255,255,255,0)}}
@@ -123,7 +124,9 @@ body.hint .snd.corner{animation:hpl 1.5s ease-out infinite}
 #cur{position:fixed;left:0;top:0;width:28px;height:20px;margin:-10px 0 0 -14px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .15s,scale .15s}
 #cur.on{opacity:1}#cur.ov{opacity:0}
 html.hascur,html.hascur *{cursor:none!important}
-:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px;box-shadow:0 0 0 6px var(--y)} /* keyboard focus: black ring with a yellow halo, visible on blue and on white */
+:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
+.pill:active,.seew:active,.snd:active,:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-btn:active{transform:scale(.97)} /* press feedback */
+.skip{position:fixed;left:16px;top:-80px;z-index:10000;background:var(--y);color:#0a0a0a;border:1.5px solid #0a0a0a;border-radius:999px;padding:.6em 1.1em;font:500 15px/1 var(--f);text-decoration:none;transition:top .2s}.skip:focus{top:16px} /* keyboard: first Tab shows it, jumps past the menu to the page content */ /* keyboard focus: black ring with a yellow halo, visible on blue and on white */
 html.hascur a,html.hascur button,html.hascur .card,html.hascur .gauge,html.hascur .gauge *,html.hascur .knob,html.hascur .tile{cursor:pointer!important}
 html.hascur .gauge,html.hascur .gauge *{cursor:grab!important}
 html.hascur .card .ph,html.hascur .card .ph *{cursor:none!important}
@@ -137,7 +140,7 @@ html.hascur .card .ph,html.hascur .card .ph *{cursor:none!important}
 .off{padding-block:clamp(56px,9vh,100px) 40px}
 .off h2{font-size:clamp(20px,2.2vw,28px);letter-spacing:-.05em;text-transform:none;line-height:1}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tile{border:2px solid #0a0a0a;border-radius:20px;padding:20px;aspect-ratio:1/.55;display:flex;flex-direction:column;justify-content:space-between;transition:background var(--beat),transform var(--beat) cubic-bezier(.2,.8,.2,1)}
+.tile{border:2px solid #0a0a0a;border-radius:20px;padding:20px;aspect-ratio:1/.55;display:flex;flex-direction:column;justify-content:space-between;transition:background var(--hover),transform .25s var(--ease-out)}
 .tile span{font-weight:600;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.04em}.tile i{font-style:normal;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;text-transform:uppercase}
 @media(hover:hover){.tile:hover{background:var(--y);transform:translateY(-4px)}}
 @media(max-width:700px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:auto;min-height:110px}}
@@ -145,7 +148,7 @@ body.pg-about .snd.corner{display:flex}
 .tuner.dev{width:min(270px,calc(100% - 32px));padding:22px 14px 10px;display:flex;flex-direction:column;gap:8px;grid-template-columns:none;border-radius:14px;background:#d6dade;border:1.5px solid #0a0a0a;box-shadow:inset 0 1px 0 #fff,0 14px 40px rgba(8,0,90,.4)}
 .sc{position:absolute!important;width:7px;height:7px;border-radius:50%;background:#aeb3ba;border:1px solid #8c929a}.sc::after{content:"";position:absolute;left:1px;right:1px;top:2px;height:1px;background:#6f757d;transform:rotate(35deg)}
 .sc.a{left:6px;top:6px}.sc.b{right:6px;top:6px}.sc.c{left:6px;bottom:6px}.sc.d{right:6px;bottom:6px}
-.eng{position:absolute!important;top:4px;left:0;right:0;text-align:center;font:600 10px 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#3a3f45;pointer-events:none;transition:opacity var(--beat)}
+.eng{position:absolute!important;top:4px;left:0;right:0;text-align:center;font:600 11px 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#3a3f45;pointer-events:none;transition:opacity var(--beat)}
 .lcd{position:relative;background:#fbe94a;border-radius:6px;border:1.5px solid #6f757d;box-shadow:inset 0 2px 0 rgba(0,0,0,.12);padding:7px 10px 6px;color:#1a1a1a}
 .lcd .tt{font:500 11px 'DM Mono',ui-monospace,monospace;letter-spacing:0}
 .lcd .gauge{height:58px;width:190px;margin:4px auto 0;overflow:hidden}
@@ -159,27 +162,27 @@ body.pg-about .snd.corner{display:flex}
 .sym{position:absolute;bottom:3px;font:700 18px 'Noto Music','Segoe UI Symbol','Apple Symbols',serif;line-height:1;color:#1a1a1a}.sym.l{left:10px}.sym.r{right:10px}
 .brand{display:flex;justify-content:center;align-items:center;padding:0 2px}
 .logo{font:700 12px 'TikTok Sans','Inter Tight',Arial,sans-serif;letter-spacing:.02em;color:#2a2f35}.logo em{font:500 8px 'DM Mono',ui-monospace,monospace;font-style:normal;letter-spacing:.1em;color:#5d646c;margin-left:4px}
-.st{display:flex;align-items:center;gap:6px;font:500 9px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:#2a2f35}
+.st{display:flex;align-items:center;gap:6px;font:500 10px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:#2a2f35}
 .tuner.dev .lamp{background:#9aa0a8;width:8px;height:8px}.tuner.dev .lamp{width:9px;height:9px}.tuner.dev .lamp.on{background:#25e06a;box-shadow:0 0 0 1.5px #2a2f35,0 0 12px 2px #25e06a}
 @media(max-width:700px){.tuner.dev{width:min(270px,calc(100% - 32px))}.txt{padding-bottom:190px}}
 footer.end{background:var(--blue);color:#fff;padding-block:clamp(64px,12vh,120px) 28px}
 footer.end h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:.9;font-size:clamp(34px,5vw,72px);color:var(--y)}
 footer.end h3 span{background:none;padding:0}
 footer.end .fl{margin:clamp(28px,5vh,48px) 0 0;display:flex;gap:10px 32px;flex-wrap:wrap;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em}
-footer.end .fl a{color:#fff;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.35);transition:color var(--beat),border-color var(--beat)}
+footer.end .fl a{color:#fff;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.35);transition:color var(--hover),border-color var(--hover)}
 footer.end .fl a:hover{color:var(--y);border-color:var(--y)}
 footer.end .fb{margin-top:clamp(56px,10vh,110px);padding-top:18px;border-top:1px solid rgba(255,255,255,.3);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.6)}
 footer.end .fb a{color:inherit;text-decoration:none}footer.end .fb a:hover{color:var(--y)}
 @media(min-width:701px){
 .tuner.dev{left:auto;right:max(24px,calc((100% - var(--maxw))/2 + 24px),env(safe-area-inset-right,0px));transform:none}
 body.thide .tuner.dev{transform:translateY(calc(100% + 60px))}
-.snd.corner{right:calc(max(24px,calc((100% - var(--maxw))/2 + 24px),env(safe-area-inset-right,0px)) + 282px);transition:right var(--beat) cubic-bezier(.7,0,.2,1),background var(--beat),color var(--beat),border-color var(--beat),transform var(--beat)}
-body.thide .snd.corner,body.pg-about .snd.corner{right:max(16px,env(safe-area-inset-right,0px))}
+.snd.corner{translate:calc(-1*(max(24px,calc((var(--vw) - var(--maxw))/2 + 24px),env(safe-area-inset-right,0px)) + 282px - max(16px,env(safe-area-inset-right,0px)))) 0;transition:translate var(--beat) var(--ease-out),background var(--hover),color var(--hover),border-color var(--hover),transform var(--hover) var(--ease-out)} /* moves on the compositor; --vw is the viewport width without the scrollbar, set by script */
+body.thide .snd.corner,body.pg-about .snd.corner{translate:0 0}
 }
 @media(min-width:1400px) and (min-height:760px){
 .tuner.dev{zoom:1.18;right:max(calc(24px/1.18),calc((100% - var(--maxw)/1.18)/2 + 24px/1.18))}
-.snd.corner{right:calc(max(24px,calc((100% - var(--maxw))/2 + 24px),env(safe-area-inset-right,0px)) + 334px)}
-body.thide .snd.corner,body.pg-about .snd.corner{right:max(16px,env(safe-area-inset-right,0px))}
+.snd.corner{translate:calc(-1*(max(24px,calc((var(--vw) - var(--maxw))/2 + 24px),env(safe-area-inset-right,0px)) + 334px - max(16px,env(safe-area-inset-right,0px)))) 0}
+body.thide .snd.corner,body.pg-about .snd.corner{translate:0 0}
 }
 /* big screens (e.g. a 24"/27" iMac): the 1240px column looked squeezed into the middle and the tuner small and low.
    The column grows with the screen (86% of it, up to 1920px), the hero type grows, and the tuner gets bigger and sits higher. */
@@ -192,9 +195,9 @@ nav{font-size:17px;padding-top:36px}nav .r{gap:30px}nav .lg{font-size:23px} /* m
 #name,.abh,footer.end h3{-webkit-text-stroke-width:5px} /* the outline is drawn behind the fill, so only half shows: 3px read as almost nothing at 200px */
 .lit{font-size:clamp(19px,2.1vw,40px)}
 .tuner.dev{zoom:1.45;right:max(calc(24px/1.45),calc((100% - var(--maxw)/1.45)/2 + 24px/1.45));bottom:calc(10vh/1.45)}
-.snd.corner{right:calc(max(24px,calc((100% - var(--maxw))/2 + 24px),env(safe-area-inset-right,0px)) + 408px);bottom:10vh}
+.snd.corner{translate:calc(-1*(max(24px,calc((var(--vw) - var(--maxw))/2 + 24px),env(safe-area-inset-right,0px)) + 408px - max(16px,env(safe-area-inset-right,0px)))) calc(-1*(10vh - 16px - env(safe-area-inset-bottom,0px)))}
 body.thide .tuner.dev{transform:translateY(calc(100% + 10vh/1.45 + 60px))}
-body.thide .snd.corner,body.pg-about .snd.corner{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+body.thide .snd.corner,body.pg-about .snd.corner{translate:0 0}
 }
 </style>
 <style>
@@ -210,8 +213,8 @@ html.hascur a[data-copy]{cursor:none!important}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:10000;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);background:#0a0a0a;color:#fff;border-radius:999px;padding:10px 18px;font:500 14px var(--f)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .card.wip{cursor:default}
-/* PawLoop is not finished: the thumbnail says so on purpose instead of showing an empty box */
-.wip .ph{background:#f3f2ea}.wip .band{display:none}
+/* Brain Tool Kit is still in progress: the thumbnail says so on purpose instead of showing an empty box */
+.wip .ph{background:#eceff5}.wip .band{display:none}
 .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
 .soon img{width:52%;max-width:300px;height:auto;position:static;object-fit:contain}
 .soon span{font:500 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;background:#fff;border:1px solid #0a0a0a;border-radius:999px;padding:.4em 1em;color:#0a0a0a}
@@ -265,7 +268,7 @@ body.hint .tuner.dev{animation:none}
 /* Click to enlarge (case study show photos and poster): a dark overlay with the full image and its caption. */
 .lbz{cursor:zoom-in}
 .lbz img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.lbz:hover img{transform:scale(1.02)}
+@media(hover:hover) and (pointer:fine){.lbz:hover img{transform:scale(1.02)}}
 .lb{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px;background:rgba(10,10,10,.88);opacity:0;pointer-events:none;transition:opacity .25s}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:min(1200px,94vw);max-height:84vh;width:auto;height:auto;border-radius:10px;object-fit:contain;transform:scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -290,6 +293,7 @@ body.hint .tuner.dev{animation:none}
 .award{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:#fff}
 .award span{background:var(--y);color:#0a0a0a;border:1px solid #0a0a0a;border-radius:999px;padding:.3em .9em;font-weight:500}
 .csh h1.cs-title{color:#fff;white-space:normal;font-weight:600;letter-spacing:-.025em;line-height:1;font-size:clamp(36px,5vw,68px);max-width:15ch;margin:0 0 22px}
+.csh .rt{margin:-8px 0 16px;font-size:14px;color:rgba(255,255,255,.75)} /* "6 min read", counted from the page text by script */
 .csh-sub{margin:0 0 clamp(32px,5vh,48px);font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:rgba(255,255,255,.82);max-width:34em}
 .csh .cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
 .csh .cs-meta .k{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.6);margin:0 0 6px}
@@ -314,7 +318,7 @@ body.hint .tuner.dev{animation:none}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .stats li{padding:22px 16px 22px 0;display:flex;flex-direction:column;gap:6px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .stats li+li{padding-left:20px;border-left:1px solid var(--line)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .stats b{font-weight:600;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.025em;line-height:1}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .stats span{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;color:var(--soft)}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .stats span{font:400 13px var(--f);color:var(--soft)}
 @media(max-width:700px){:is(#ergoscanPage,#shleepPage,#stuviewPage) .stats{grid-template-columns:1fr 1fr}:is(#ergoscanPage,#shleepPage,#stuviewPage) .stats li:nth-child(3){padding-left:0;border-left:0}:is(#ergoscanPage,#shleepPage,#stuviewPage) .stats li:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* sticky section list on wide screens */
@@ -323,7 +327,7 @@ body.hint .tuner.dev{animation:none}
 @media(min-width:1100px){
   :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-layout{grid-template-columns:150px minmax(0,1fr);gap:56px}
   :is(#ergoscanPage,#shleepPage,#stuviewPage) .toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:32px;align-self:start;margin-top:clamp(72px,11vh,120px)}
-  :is(#ergoscanPage,#shleepPage,#stuviewPage) .toc a{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:6px 0 6px 16px;position:relative}
+  :is(#ergoscanPage,#shleepPage,#stuviewPage) .toc a{font:400 13px var(--f);text-transform:none;letter-spacing:0;color:var(--soft);text-decoration:none;padding:6px 0 6px 16px;position:relative}
   :is(#ergoscanPage,#shleepPage,#stuviewPage) .toc a::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;border:1px solid rgba(10,10,10,.35)}
   :is(#ergoscanPage,#shleepPage,#stuviewPage) .toc a:hover{color:#0a0a0a}
   :is(#ergoscanPage,#shleepPage,#stuviewPage) .toc a.on{color:#0a0a0a}
@@ -337,7 +341,7 @@ body.hint .tuner.dev{animation:none}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-body{font-size:16px;line-height:1.6;color:var(--body);max-width:60ch;margin:0 0 14px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) mark{background:rgba(29,18,181,.12);color:#0a0a0a;padding:0 3px;border-radius:3px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-fill{color:var(--blue);font-family:'DM Mono',ui-monospace,monospace;font-size:.9em}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .cap{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;color:var(--soft);margin:10px 0 0}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .cap{font:400 13px var(--f);color:var(--soft);margin:10px 0 0} /* captions and small labels: sentence case, body font, 13px (no all-caps mono) */
 
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 @media(max-width:820px){:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-split{grid-template-columns:1fr}}
@@ -345,7 +349,7 @@ body.hint .tuner.dev{animation:none}
 /* cards */
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-card{background:#fff;border:1px solid #0a0a0a;border-radius:14px;padding:22px 22px 24px;margin:0}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-card h4{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-card :is(h3,h4){font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-card p{font-size:15px;line-height:1.6;color:var(--body);margin:0}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-card .num{font:500 13px 'DM Mono',ui-monospace,monospace;color:var(--blue);margin:0 0 16px}
 @media(max-width:820px){:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-tldr{grid-template-columns:1fr}}
@@ -363,7 +367,7 @@ body.hint .tuner.dev{animation:none}
 
 /* before / after */
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-decision{margin-top:56px}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-decision .label{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:0 0 8px}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-decision .label{font:500 13px var(--f);color:var(--soft);margin:0 0 8px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-decision h3{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.025em;margin:0 0 20px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-ba{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:820px){:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-ba{grid-template-columns:1fr}}
@@ -380,11 +384,12 @@ body.hint .tuner.dev{animation:none}
 /* features */
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:56px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-feature.flip .cs-feature-text{order:2}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .fk{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .fk{font:600 13px var(--f);color:var(--blue);margin:0 0 10px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-feature h3{font-weight:600;letter-spacing:-.025em;font-size:clamp(24px,2.6vw,34px);margin:0 0 12px;line-height:1.1}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .phones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);background:var(--shot);border-radius:20px;padding:clamp(24px,3.4vw,44px) clamp(24px,4vw,56px)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .phones figure,:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-gallery figure{margin:0}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) figcaption{font:400 13px var(--f);color:var(--soft);text-align:center;margin-top:10px} /* captions in normal case, body font (no all-caps mono) */
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .csh-phone figcaption{color:rgba(255,255,255,.75)} /* header caption sits on blue: gray failed contrast (2.2:1) */
 @media(max-width:820px){:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-feature{grid-template-columns:1fr;gap:20px}:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-feature.flip .cs-feature-text{order:0}}
 
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}
@@ -410,8 +415,8 @@ body.hint .tuner.dev{animation:none}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .pull blockquote{margin:0;text-wrap:balance;font-weight:600;letter-spacing:-.025em;line-height:1.15;font-size:clamp(26px,3.4vw,46px)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .pull figcaption{margin-top:18px}
 
-/* Impact: text on top, show photos at the bottom, lined up with the poster */
-#es-showcase .cs-split{align-items:stretch}
+/* Impact: text on top, show photos below */
+#es-showcase .cs-split{grid-template-columns:1fr} /* poster removed 2026-11-30: text on top, the two show photos full width below */
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .impact-col{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .show{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .show figure{margin:0}
@@ -420,10 +425,41 @@ body.hint .tuner.dev{animation:none}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-cta{text-align:center;padding:clamp(80px,12vh,120px) 0 40px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-cta h2{font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,56px);margin:0 0 10px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-cta p{color:var(--body);margin:0 0 28px;font-size:16px}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-btn{display:inline-flex;align-items:center;color:#0a0a0a;text-decoration:none;border:1.5px solid #0a0a0a;border-radius:999px;font-weight:500;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.02em;padding:.6em 1.25em;transition:background var(--beat)}
+/* ErgoScan TestFlight beta: a pill in the blue header, and a "try it" block with a QR code before the CTA (QR only on desktop) */
+#ergoscanPage .tfpill{display:inline-block;margin-top:22px;padding:.6em 1.1em;border:1.5px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;transition:color var(--hover),background-color var(--hover),border-color var(--hover),transform .16s var(--ease-out)}
+@media(hover:hover){#ergoscanPage .tfpill:hover{background:var(--y);color:#0a0a0a;border-color:#0a0a0a}}#ergoscanPage .tfpill:active{transform:scale(.97)}
+#ergoscanPage .tf{display:flex;align-items:center;justify-content:center;gap:clamp(28px,4vw,56px);max-width:760px;margin:clamp(72px,10vh,110px) auto 0;padding:clamp(28px,4vw,40px);border:1px solid #0a0a0a;border-radius:20px}
+#ergoscanPage .tf-qr{width:150px;height:150px;flex:none;padding:10px;background:#fff;border:1px solid #0a0a0a;border-radius:14px;image-rendering:pixelated}
+#ergoscanPage .tf h2{font-weight:600;letter-spacing:-.025em;font-size:clamp(26px,3vw,38px);margin:0 0 10px}
+#ergoscanPage .tf p{color:var(--body);margin:0 0 22px;font-size:16px;line-height:1.5}
+#ergoscanPage .tf-mob,#ergoscanPage .tf-ext{display:none}
+#ergoscanPage .tf-steps{margin:0 0 22px;padding-left:1.3em;color:var(--body);font-size:16px;line-height:1.6;text-align:left}#ergoscanPage .tf-steps a{color:#0a0a0a;text-underline-offset:3px} /* install TestFlight first, or the app asks for a redeem code */
+#ergoscanPage .tf + .cs-cta{padding-top:clamp(56px,8vh,80px)}
+/* ErgoScan design system (values from the app: DesignSystem.swift, Assets.xcassets colorsets, Models.swift score colors): light/dark screens + token table */
+#ergoscanPage .ds2{margin-top:28px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:center}
+#ergoscanPage .ds2-phones{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#ergoscanPage .ds2-phones figure{margin:0}
+#ergoscanPage .ds2-tok{width:100%;border-collapse:collapse;font-size:14px}
+#ergoscanPage .ds2-tok th,#ergoscanPage .ds2-tok td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);font-weight:400;color:var(--body)}
+#ergoscanPage .ds2-tok thead th{font-size:13px;color:var(--soft);padding-top:0}
+#ergoscanPage .ds2-tok tbody th{color:#0a0a0a;font-weight:500}
+#ergoscanPage .ds2-tok td{font-variant-numeric:tabular-nums}
+#ergoscanPage .ds2 i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.12)}
+#ergoscanPage .ds2-k{margin:28px 0 12px;font-size:13px;font-weight:500;color:var(--soft)}
+#ergoscanPage .ds2-score{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#ergoscanPage .ds2-score li{border:1px solid var(--line);border-radius:14px;padding:14px}
+#ergoscanPage .ds2-score i{display:block;width:100%;height:8px;border-radius:99px;margin:0 0 12px;box-shadow:none}
+#ergoscanPage .ds2-score b{display:block;font-size:15px;font-weight:600;color:#0a0a0a}
+#ergoscanPage .ds2-score span{font-size:13px;color:var(--soft)}
+#ergoscanPage .ds2-why{margin:16px 0 0;padding-left:1.1em;font-size:14px;line-height:1.6;color:var(--body)}#ergoscanPage .ds2-why li+li{margin-top:4px}
+#ergoscanPage .ds2-foot{margin:24px 0 0;font-size:14px;line-height:1.6;color:var(--body)}
+#ergoscanPage .ds2-brand{margin-right:8px;white-space:nowrap}#ergoscanPage .ds2-brand i{margin-right:4px}
+@media(max-width:820px){#ergoscanPage .ds2{grid-template-columns:1fr}#ergoscanPage .ds2-phones{max-width:420px}}
+@media(max-width:700px),(hover:none) and (pointer:coarse){#ergoscanPage .tf-qr,#ergoscanPage .tf-desk,#ergoscanPage .tf-dn{display:none}#ergoscanPage .tf-mob{display:inline-block}#ergoscanPage .tf-ext{display:inline}#ergoscanPage .tf{text-align:center}}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-btn{display:inline-flex;align-items:center;color:#0a0a0a;text-decoration:none;border:1.5px solid #0a0a0a;border-radius:999px;font-weight:500;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.02em;padding:.6em 1.25em;transition:background var(--hover),transform .16s var(--ease-out)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-btn:hover{background:var(--y)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-next{display:block;color:inherit;text-decoration:none;border-top:2px solid #0a0a0a;margin-top:60px;padding-top:24px}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-next .k{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-next .k{font:400 13px var(--f);color:var(--soft);margin:0 0 8px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-next .t{font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.025em;margin:0}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-next:hover .t{color:var(--blue)}
 
@@ -481,11 +517,13 @@ body.hint .tuner.dev{animation:none}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-10%" y="-35%" width="125%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur id="gb" in="SourceGraphic" stdDeviation="0"/><feColorMatrix id="gm" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -10"/><feGaussianBlur id="gb2" stdDeviation="0"/></filter></svg>
+<main id="main">
 <div id="home">
 <header class="hero" id="hero">
-  <canvas id="cv" aria-label="A field of dots that scatter when out of tune and settle into a grid when tuned"></canvas><nav><a class="lg" href="#" aria-label="Suji Shin, home">SUJI</a><div class="r"><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact" class="tocontact">CONTACT</a><button type="button" class="nsnd">SOUND[<i class="nsi">OFF</i>]</button></div></nav>
+  <canvas id="cv" aria-hidden="true"></canvas><nav><a class="lg" href="#" aria-label="Suji Shin, home">SUJI</a><div class="r"><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact" class="tocontact">CONTACT</a><button type="button" class="nsnd">SOUND[<i class="nsi">OFF</i>]</button></div></nav>
   <div class="in">
     <div class="txt">
       
@@ -511,10 +549,10 @@ body.hint .tuner.dev{animation:none}
 <section class="work" id="work"><div class="in">
   <h2><span>Selected work</span></h2>
   <div class="grid">
-    <a class="card" href="#ergoscan" style="--c:#1d12b5"><div class="ph"><img src="images/ergoscan-01.jpg?v=2" alt="ErgoScan"><div class="tint"></div><div class="band">Mobile app · Product design</div><div class="view">View</div></div><div class="meta">Mobile app · Product design · Team of 2</div><div class="nm">ErgoScan<span>2026</span></div><div class="ti">An AR check for your desk setup</div></a>
-    <a class="card" href="#shleep" style="--c:#ff4ba7"><div class="ph"><img src="images/shleep/cover.jpg" alt="Shleep"><div class="tint"></div><div class="band">Mobile app · UI design</div><div class="view">View</div></div><div class="meta">Mobile app · UI design · Team of 4</div><div class="nm">Shleep<span>2026</span></div><div class="ti">Making sense of what happens while you sleep</div></a>
-    <a class="card wip" href="#work" aria-disabled="true" style="--c:#fff70d"><div class="ph"><div class="soon"><img src="images/pawloop/logo.png" alt="PawLoop logo"><span>Coming soon</span></div><div class="tint"></div><div class="band">Work in progress</div><div class="view">View</div></div><div class="meta">Mobile app · Product design · Solo</div><div class="nm">PawLoop<span>2025</span></div><div class="ti">Giving unused cat toys a second home</div></a>
-    <a class="card" href="#stuview" style="--c:#0a0a0a"><div class="ph"><img src="images/stuview/thumb.jpg?v=2" alt="Stu-View on a monitor"><div class="tint"></div><div class="band">Web · UX research</div><div class="view">View</div></div><div class="meta">Web · UX research · Solo</div><div class="nm">Stu-View Usability Test<span>2025</span></div><div class="ti">Finding out why students get lost in their own portal</div></a>
+    <a class="card" href="#ergoscan" style="--c:#1d12b5"><div class="ph"><img src="images/ergoscan-01.jpg?v=2" alt="ErgoScan"><div class="tint"></div><div class="band" aria-hidden="true">Mobile app · Product design</div><div class="view" aria-hidden="true">View</div></div><div class="meta">Mobile app · Product design · Team of 2</div><div class="nm">ErgoScan<span>2026</span></div><div class="ti">An AR check for your desk setup</div></a>
+    <a class="card" href="#shleep" style="--c:#ff4ba7"><div class="ph"><img src="images/shleep/cover.jpg" alt="Shleep"><div class="tint"></div><div class="band" aria-hidden="true">Mobile app · UI design</div><div class="view" aria-hidden="true">View</div></div><div class="meta">Mobile app · UI design · Team of 4</div><div class="nm">Shleep<span>2026</span></div><div class="ti">Making sense of what happens while you sleep</div></a>
+    <a class="card" href="#stuview" style="--c:#0a0a0a"><div class="ph"><img src="images/stuview/thumb.jpg?v=2" alt="Stu-View on a monitor"><div class="tint"></div><div class="band" aria-hidden="true">Web · UX research</div><div class="view" aria-hidden="true">View</div></div><div class="meta">Web · UX research · Solo</div><div class="nm">Stu-View Usability Test<span>2025</span></div><div class="ti">Finding out why students get lost in their own portal</div></a>
+    <a class="card wip" href="#work" aria-disabled="true" tabindex="-1" style="--c:#fff70d"><div class="ph"><div class="soon"><img src="images/braintoolkit/logo.svg" alt="Brain Tool Kit logo"><span>In progress</span></div><div class="tint"></div><div class="band" aria-hidden="true">Work in progress</div><div class="view" aria-hidden="true">View</div></div><div class="meta">Mobile &amp; tablet app · Product design · Client project</div><div class="nm">Brain Tool Kit<span>2026</span></div><div class="ti">Redesigning a brain training app</div></a>
   </div>
 </div></section>
 <section class="meet"><div class="in"><p>Want to know who's behind it?</p><a class="pill" href="#about">Meet Suji <span aria-hidden="true">&rarr;</span></a></div></section>
@@ -535,7 +573,7 @@ body.hint .tuner.dev{animation:none}
 <section class="xp"><div class="in">
   <h2><span>Experience</span></h2>
   <ul class="rows">
-    <li><b>Student Researcher, Interaction &amp; Digital Design</b><span>George Brown Polytechnic &middot; Brain Toolkit Project</span><i>2026–Present</i></li>
+    <li><b>Student Researcher, Interaction &amp; Digital Design</b><span>George Brown Polytechnic &middot; Brain Tool Kit Project</span><i>2026–Present</i></li>
   </ul>
 </div></section>
 <section class="xp"><div class="in">
@@ -548,7 +586,7 @@ body.hint .tuner.dev{animation:none}
 <section class="xp"><div class="in">
   <h2><span>Awards</span></h2>
   <ul class="rows">
-    <li><b>RGD Student Award, Honorable Mention</b><span>Association of Registered Graphic Designers</span><i>2026</i></li>
+    <li><b>RGD Student Award, Honourable Mention</b><span>Association of Registered Graphic Designers</span><i>2026</i></li>
   </ul>
 </div></section>
 <section class="off"><div class="in">
@@ -562,7 +600,7 @@ body.hint .tuner.dev{animation:none}
     <a class="back" href="#work">&larr; All work</a>
     <div class="csh-grid">
       <div class="csh-text">
-        <p class="award"><span>RGD Student Award 2026</span>Honorable Mention</p>
+        <p class="award"><span>RGD Student Award 2026</span>Honourable Mention</p>
         <h1 class="cs-title">Turning a desk scan into posture fixes anyone can make</h1>
         <p class="csh-sub">ErgoScan is an iOS app that measures your workspace with AR and analyzes it with AI, so you can fix your setup yourself. No expert, no cost.</p>
         <div class="cs-meta">
@@ -571,6 +609,7 @@ body.hint .tuner.dev{animation:none}
           <div><p class="k">Timeline</p><p class="v">2026<br>4 weeks</p></div>
           <div><p class="k">Built with</p><p class="v">SwiftUI, ARKit<br>OpenAI API</p></div>
         </div>
+        <a class="tfpill" href="https://testflight.apple.com/join/6mm6P5Ch" target="_blank" rel="noopener">Try the beta on TestFlight <span class="tf-ext" aria-hidden="true">&nearr;</span><span class="tf-dn" aria-hidden="true">&darr;</span></a>
       </div>
       <figure class="csh-phone">
         <div class="device"><div class="media phone" data-src="images/ergoscan/demo.mp4?v=2" data-type="video" data-ratio="600/1298"><span class="mph"><b>demo.mp4</b>App walkthrough</span></div></div>
@@ -583,7 +622,7 @@ body.hint .tuner.dev{animation:none}
 <div class="in cs">
   <div class="cs-layout">
     <nav class="toc" aria-label="Sections">
-      <a href="#es-problem">Problem</a><a href="#es-process">Process</a><a href="#es-testing">Testing</a><a href="#es-solution">Solution</a><a href="#es-showcase">Showcase</a><a href="#es-reflection">Reflection</a>
+      <a href="#es-problem">Problem</a><a href="#es-process">Process</a><a href="#es-testing">Testing</a><a href="#es-solution">Solution</a><a href="#es-showcase">Impact</a><a href="#es-reflection">Reflection</a>
     </nav>
     <div class="cs-main">
 
@@ -600,9 +639,9 @@ body.hint .tuner.dev{animation:none}
       </div>
       <h3 class="cs-h3">Why people stay stuck</h3>
       <div class="cs-tldr">
-        <div class="cs-card"><p class="num">01</p><h4>Can't see the problem</h4><p>People know bad posture is harmful, but can't tell what's wrong with their own setup.</p></div>
-        <div class="cs-card"><p class="num">02</p><h4>No clear first step</h4><p>Even when they want to fix it, they don't know where to start.</p></div>
-        <div class="cs-card"><p class="num">03</p><h4>Experts cost too much</h4><p>Professional assessments exist, but they're too expensive and inconvenient for everyday use.</p></div>
+        <div class="cs-card"><p class="num">01</p><h3>Can't see the problem</h3><p>People know bad posture is harmful, but can't tell what's wrong with their own setup.</p></div>
+        <div class="cs-card"><p class="num">02</p><h3>No clear first step</h3><p>Even when they want to fix it, they don't know where to start.</p></div>
+        <div class="cs-card"><p class="num">03</p><h3>Experts cost too much</h3><p>Professional assessments exist, but they're too expensive and inconvenient for everyday use.</p></div>
       </div>
     </section>
 
@@ -611,13 +650,41 @@ body.hint .tuner.dev{animation:none}
       <p class="cs-eyebrow">Process</p>
       <h2 class="cs-h2">How we got there</h2>
       <ol class="cs-steps">
-        <li class="cs-card"><p class="num">01</p><h4>Concept &amp; UX flow</h4><p>We started by setting the flow: measure, AI analysis, then save to history. Then we researched ergonomic guidelines to decide what to measure and which values count as a good setup, and added a quick assessment step after that.</p></li>
-        <li class="cs-card"><p class="num">02</p><h4>Lo-fi &amp; design system</h4><p>Lo-fi sketches first, then a design system to build the prototype on.</p></li>
-        <li class="cs-card"><p class="num">03</p><h4>Building it</h4><p>The front end was built in Xcode with SwiftUI and ARKit, with Claude helping on the code.</p></li>
-        <li class="cs-card"><p class="num">04</p><h4>User testing</h4><p>Two rounds: classmates at an in-class showcase, then our year-end show, where about 20 visitors tried the app and 5 of them filled out a survey.</p></li>
+        <li class="cs-card"><p class="num">01</p><h3>Concept &amp; UX flow</h3><p>We started by setting the flow: measure, AI analysis, then save to history. Then we researched ergonomic guidelines to decide what to measure and which values count as a good setup, and added a quick assessment step after that.</p></li>
+        <li class="cs-card"><p class="num">02</p><h3>Lo-fi &amp; design system</h3><p>Lo-fi sketches first, then a design system to build the prototype on.</p></li>
+        <li class="cs-card"><p class="num">03</p><h3>Building it</h3><p>The front end was built in Xcode with SwiftUI and ARKit, with Claude helping on the code.</p></li>
+        <li class="cs-card"><p class="num">04</p><h3>User testing</h3><p>Two rounds: classmates at an in-class showcase, then our year-end show, where about 20 visitors tried the app and 5 of them filled out a survey.</p></li>
       </ol>
       <a class="zoom" href="images/ergoscan/ux-flow.jpg" target="_blank" rel="noopener"><div class="media shot" data-src="images/ergoscan/ux-flow.jpg" data-ratio="2600/1341"><span class="mph"><b>ux-flow.jpg</b>UX flow diagram</span></div></a>
       <p class="cap">UX flow. Open full size &nearr;</p>
+
+      <h3 class="cs-h3">Design system</h3>
+      <p class="cs-body">One set of tokens for color, type and corner radius. Each color has a light and a dark value, so the dark theme came from the same system.</p>
+      <div class="ds2">
+        <div class="ds2-phones">
+          <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start.jpg?v=2" data-ratio="600/1298" data-alt="ErgoScan start screen, light theme"><span class="mph"><b>screen-start.jpg</b></span></div></div><figcaption>Light</figcaption></figure>
+          <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start-dark.jpg?v=2" data-ratio="600/1298" data-alt="ErgoScan start screen, dark theme"><span class="mph"><b>screen-start-dark.jpg</b></span></div></div><figcaption>Dark</figcaption></figure>
+        </div>
+        <div class="ds2-info">
+          <table class="ds2-tok">
+            <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+            <tbody><tr><th scope="row">Background</th><td><i style="background:#F6F6F9"></i>#F6F6F9</td><td><i style="background:#121215"></i>#121215</td></tr><tr><th scope="row">Card</th><td><i style="background:#FFFFFF"></i>#FFFFFF</td><td><i style="background:#1E1E22"></i>#1E1E22</td></tr><tr><th scope="row">Text</th><td><i style="background:#19191E"></i>#19191E</td><td><i style="background:#F5F5F9"></i>#F5F5F9</td></tr><tr><th scope="row">Text secondary</th><td><i style="background:#666670"></i>#666670</td><td><i style="background:#9999A3"></i>#9999A3</td></tr><tr><th scope="row">Separator</th><td><i style="background:#E5E5EA"></i>#E5E5EA</td><td><i style="background:#333338"></i>#333338</td></tr><tr><th scope="row">Primary</th><td><i style="background:#6B6EE3"></i>#6B6EE3</td><td><i style="background:#6B6EE3"></i>#6B6EE3</td></tr></tbody>
+          </table>
+          <p class="ds2-k">Score colors</p>
+          <ul class="ds2-score">
+            <li><i style="background:#34C759"></i><b>80 to 100</b><span>Excellent setup</span></li>
+            <li><i style="background:#FFCC00"></i><b>65 to 79</b><span>Fair setup</span></li>
+            <li><i style="background:#FF453A"></i><b>0 to 64</b><span>Poor setup</span></li>
+          </ul>
+          <ul class="ds2-why">
+            <li>Each measurement has only two states: needs improvement (red) or good (green). People see what to fix first.</li>
+            <li>Green text is a darker green than the token, so it's easier to read on white.</li>
+            <li>Fixes are in brand purple, so the solution stands apart from the problem.</li>
+            <li>Every color comes with words, like &ldquo;Fair setup&rdquo; or &ldquo;Too low&rdquo;, so color is never the only signal.</li>
+          </ul>
+          <p class="ds2-foot"><span class="ds2-brand"><i style="background:#6B6EE3"></i><i style="background:#A8A9F5"></i><i style="background:#5DBBB3"></i></span>Brand purple, lavender and teal. Gabarito for the wordmark, SF Pro for UI text. Corner radius 10 to 24, plus pill.</p>
+        </div>
+      </div>
     </section>
 
     <!-- TESTING -->
@@ -725,14 +792,13 @@ body.hint .tuner.dev{animation:none}
           <div>
           <h2 class="cs-h2">It felt useful, not just like a school project.</h2>
           <p class="cs-body">At our year-end show, visitors told us this was something they'd actually use at their own desk.</p>
-          <p class="cs-body">ErgoScan also received an Honorable Mention at the RGD Student Awards 2026. The judges pointed to the clear problem, the user flow, and the accessibility.</p>
+          <p class="cs-body">ErgoScan also received an Honourable Mention at the RGD Student Awards 2026. The judges pointed to the clear problem, the user flow, and the accessibility.</p>
           </div>
           <div class="show">
             <figure><div class="media shot" data-src="images/ergoscan/show-visitors.jpg" data-ratio="4/3"><span class="mph"><b>show-visitors.jpg</b></span></div><figcaption>Visitors trying the app</figcaption></figure>
             <figure><div class="media shot" data-src="images/ergoscan/show-booth.jpg" data-ratio="4/3"><span class="mph"><b>show-booth.jpg</b></span></div><figcaption>Our booth at the year-end show</figcaption></figure>
           </div>
         </div>
-        <figure class="poster"><div class="media shot" data-src="images/ergoscan/poster.jpg?v=3" data-ratio="1575/2000"><span class="mph"><b>poster.jpg</b>Year-end show poster</span></div><figcaption>Our poster for the year-end show</figcaption></figure>
       </div>
     </section>
 
@@ -740,16 +806,16 @@ body.hint .tuner.dev{animation:none}
     <section class="cs-section" id="es-reflection">
       <p class="cs-eyebrow">Reflection</p>
       <div class="cs-tldr">
-        <div class="cs-card"><h4>What worked</h4><ul>
+        <div class="cs-card"><h3>What worked</h3><ul>
           <li>Using a pattern people already know. The crosshair and plus button for measuring feels like the iPhone Measure app, so people knew what to do.</li>
           <li>Testing with real people. Two rounds of testing changed the measuring and results screens.</li>
         </ul></div>
-        <div class="cs-card"><h4>What I'd do differently</h4><ul>
+        <div class="cs-card"><h3>What I'd do differently</h3><ul>
           <li>Show what score range counts as a good setup.</li>
           <li>Add a small section about why ergonomics matters for health, so the app teaches people as well as measures.</li>
           <li>Make the transparent progress bar on the measure screens easier to read.</li>
         </ul></div>
-        <div class="cs-card"><h4>If this shipped, I'd measure</h4><ul>
+        <div class="cs-card"><h3>If this shipped, I'd measure</h3><ul>
           <li>Whether people understand their score and know what to fix first.</li>
           <li>Whether people come back to scan again and see their score improve.</li>
         </ul></div>
@@ -765,6 +831,22 @@ body.hint .tuner.dev{animation:none}
     <blockquote>&ldquo;[ErgoScan] clearly explained both the problem and how the design solved it.&rdquo;</blockquote>
     <figcaption>RGD Student Awards 2026, judge feedback</figcaption>
   </figure>
+
+  <div class="tf">
+    <img class="tf-qr" src="images/ergoscan/testflight-qr.png" width="150" height="150" alt="QR code for the ErgoScan TestFlight beta">
+    <div class="tf-txt">
+      <h2>Try it on your iPhone</h2>
+      <ol class="tf-steps tf-desk">
+        <li>Scan this code with your iPhone camera.</li>
+        <li>No TestFlight app? Install it from that page, then scan again.</li>
+      </ol>
+      <ol class="tf-steps tf-mob">
+        <li>Tap the button below.</li>
+        <li>No TestFlight app? Install it, then come back and tap again.</li>
+      </ol>
+      <a class="cs-btn" href="https://testflight.apple.com/join/6mm6P5Ch" target="_blank" rel="noopener">Open in TestFlight &nearr;</a>
+    </div>
+  </div>
 
   <div class="cs-cta">
     <h2>Want to hear more?</h2>
@@ -816,9 +898,9 @@ body.hint .tuner.dev{animation:none}
       <p class="cs-sub">But most of it happens while you're asleep, out of reach.</p>
       <p class="cs-body">Many people track their health and still wake up feeling off. There is no tool that helps them read what their sleep and dreams are trying to tell them.</p>
       <div class="cs-tldr">
-        <div class="cs-card"><p class="num">01</p><h4>Signals we misread</h4><p>Interoception is how your body senses its own state, like heart rate, breathing and muscle tension. Most people feel these signals but misread them.</p></div>
-        <div class="cs-card"><p class="num">02</p><h4>Out of reach at night</h4><p>Some of the richest signals happen while we sleep and dream, so we never see them.</p></div>
-        <div class="cs-card"><p class="num">03</p><h4>Who it's for</h4><p>Health-aware adults, around 20 to 50, who want to understand what their body is doing while they sleep.</p></div>
+        <div class="cs-card"><p class="num">01</p><h3>Signals we misread</h3><p>Interoception is how your body senses its own state, like heart rate, breathing and muscle tension. Most people feel these signals but misread them.</p></div>
+        <div class="cs-card"><p class="num">02</p><h3>Out of reach at night</h3><p>Some of the richest signals happen while we sleep and dream, so we never see them.</p></div>
+        <div class="cs-card"><p class="num">03</p><h3>Who it's for</h3><p>Health-aware adults, around 20 to 50, who want to understand what their body is doing while they sleep.</p></div>
       </div>
     </section>
 
@@ -839,9 +921,9 @@ body.hint .tuner.dev{animation:none}
       <p class="cs-eyebrow">The concept</p>
       <h2 class="cs-h2">Three pieces that work together.</h2>
       <div class="cs-tldr concept">
-        <div class="cs-card"><div class="media shot" data-alt="Shleep mattress topper" data-src="images/shleep/topper.jpg" data-ratio="4/3"><span class="mph"><b>topper.jpg</b></span></div><h4>Mattress topper</h4><p>Tracks movement, heart rate and breathing, and maps how your body shifts through the night. Small vibrations gently guide you toward better sleep.</p></div>
-        <div class="cs-card"><div class="media shot" data-alt="Shleep neural earpiece" data-src="images/shleep/earpiece.jpg" data-ratio="4/3"><span class="mph"><b>earpiece.jpg</b></span></div><h4>Neural earpiece</h4><p>Tracks brain activity and ambient sound during sleep, to paint a fuller picture of what happens in your dreams.</p></div>
-        <div class="cs-card"><div class="media shot app" data-alt="Shleep Sleep Insights screen" data-src="images/shleep/screen-insights.jpg" data-ratio="4/3"><span class="mph"><b>screen-insights.jpg</b></span></div><h4>Shleep app</h4><p>Pulls in data from both and turns it into nightly dream and body breakdowns, with insights you can act on.</p></div>
+        <div class="cs-card"><div class="media shot" data-alt="Shleep mattress topper" data-src="images/shleep/topper.jpg" data-ratio="4/3"><span class="mph"><b>topper.jpg</b></span></div><h3>Mattress topper</h3><p>Tracks movement, heart rate and breathing, and maps how your body shifts through the night. Small vibrations gently guide you toward better sleep.</p></div>
+        <div class="cs-card"><div class="media shot" data-alt="Shleep neural earpiece" data-src="images/shleep/earpiece.jpg" data-ratio="4/3"><span class="mph"><b>earpiece.jpg</b></span></div><h3>Neural earpiece</h3><p>Tracks brain activity and ambient sound during sleep, to paint a fuller picture of what happens in your dreams.</p></div>
+        <div class="cs-card"><div class="media shot app" data-alt="Shleep Sleep Insights screen" data-src="images/shleep/screen-insights.jpg" data-ratio="4/3"><span class="mph"><b>screen-insights.jpg</b></span></div><h3>Shleep app</h3><p>Pulls in data from both and turns it into nightly dream and body breakdowns, with insights you can act on.</p></div>
       </div>
     </section>
 
@@ -899,9 +981,9 @@ body.hint .tuner.dev{animation:none}
       <p class="cs-eyebrow">Designed with care</p>
       <h2 class="cs-h2">Sleep and dream data is personal.</h2>
       <div class="cs-tldr">
-        <div class="cs-card"><h4>Privacy</h4><p>No third-party data sharing. All sleep and body data stays on your device, protected by Face ID or a password, and you can delete it any time.</p></div>
-        <div class="cs-card"><h4>Content</h4><p>Dream imagery is checked before it reaches you. Violence, trauma and explicit content are never generated. Built dreams are limited to 2 a month to protect natural sleep, and you can stop or change a dream at any point.</p></div>
-        <div class="cs-card"><h4>Wellbeing</h4><p>If signs of distress show up in your sleep data, the app offers a gentle check-in. It is not a diagnosis, and crisis resources are always one tap away.</p></div>
+        <div class="cs-card"><h3>Privacy</h3><p>No third-party data sharing. All sleep and body data stays on your device, protected by Face ID or a password, and you can delete it any time.</p></div>
+        <div class="cs-card"><h3>Content</h3><p>Dream imagery is checked before it reaches you. Violence, trauma and explicit content are never generated. Built dreams are limited to 2 a month to protect natural sleep, and you can stop or change a dream at any point.</p></div>
+        <div class="cs-card"><h3>Wellbeing</h3><p>If signs of distress show up in your sleep data, the app offers a gentle check-in. It is not a diagnosis, and crisis resources are always one tap away.</p></div>
       </div>
     </section>
 
@@ -967,9 +1049,9 @@ body.hint .tuner.dev{animation:none}
       <p class="cs-eyebrow">Method</p>
       <h2 class="cs-h2">Four real tasks, five students.</h2>
       <div class="cs-tldr">
-        <div class="cs-card"><h4>Participants</h4><p>5 Interaction Design students who already use Stu-View. Average familiarity was 3.6 out of 5.</p></div>
-        <div class="cs-card"><h4>Setup</h4><p>In person on campus, using Safari on my MacBook. About 20 minutes each, with the screen recorded.</p></div>
-        <div class="cs-card"><h4>What I measured</h4><p>Task success, time on task, critical and non-critical errors, difficulty ratings, and what people said while thinking aloud.</p></div>
+        <div class="cs-card"><h3>Participants</h3><p>5 Interaction Design students who already use Stu-View. Average familiarity was 3.6 out of 5.</p></div>
+        <div class="cs-card"><h3>Setup</h3><p>In person on campus, using Safari on my MacBook. About 20 minutes each, with the screen recorded.</p></div>
+        <div class="cs-card"><h3>What I measured</h3><p>Task success, time on task, critical and non-critical errors, difficulty ratings, and what people said while thinking aloud.</p></div>
       </div>
       <h3 class="cs-h3">The tasks</h3>
       <ol class="tasks">
@@ -1074,6 +1156,7 @@ body.hint .tuner.dev{animation:none}
   </a>
 </div>
 </div>
+</main>
 <footer class="end" id="contact"><div class="in">
   <h3>Stay tuned.</h3>
   <p class="fl"><a href="mailto:suji.shin.ca@gmail.com" data-copy="suji.shin.ca@gmail.com">suji.shin.ca@gmail.com</a><a href="https://www.linkedin.com/in/suji-shin">LinkedIn</a><a href="Suji_Shin_Resume.pdf" target="_blank" rel="noopener">Resume</a></p>
@@ -1111,7 +1194,7 @@ body.hint .tuner.dev{animation:none}
   hero.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
   hero.addEventListener('pointerleave',function(){mx=my=-999});
   function onScroll(){scrollP=Math.min(1,Math.max(0,scrollY/(innerHeight*0.6)))}addEventListener('scroll',onScroll,{passive:true});onScroll();
-  hero.addEventListener('click',function(e){if(reduce||e.target.closest('.tuner'))return;if(held||d>0.03){d=0;v=0;held=false;settled=true;return}sgn=Math.random()<.5?-1:1;d=1;v=0;held=false;settled=true});
+  hero.addEventListener('click',function(e){if(reduce||e.target.closest('.tuner'))return;if(bgMoved){bgMoved=false;return}if(held||d>0.03){d=0;v=0;held=false;settled=true;return}sgn=Math.random()<.5?-1:1;d=1;v=0;held=false;settled=true});
   function setFromPointer(e){var r=gauge.getBoundingClientRect();var dx=e.clientX-(r.left+r.width/2),dy=r.bottom-e.clientY;var ang=Math.atan2(dx,Math.max(8,dy))*180/Math.PI;ang=Math.max(-50,Math.min(50,ang));sgn=ang<0?-1:1;d=Math.abs(ang)/50;v=0}
   for(var a=-50;a<=50;a+=10){var tk=document.createElement('i');tk.className='tk'+(a===0?' m':'');tk.style.transform='rotate('+a+'deg)';gauge.insertBefore(tk,gauge.firstChild)}
   gauge.addEventListener('pointerdown',function(e){manual=true;gauge.setPointerCapture(e.pointerId);setFromPointer(e)});
@@ -1121,6 +1204,16 @@ body.hint .tuner.dev{animation:none}
   function curC(){return sgn*d*100}
   function setC(c){c=Math.max(-100,Math.min(100,c));sgn=c<0?-1:1;d=Math.abs(c)/100;v=0;held=Math.abs(c)>=3;if(!held)d=0}
   gauge.addEventListener('pointerdown',function(){document.body.classList.add('dragged')});gauge.addEventListener('pointerup',release);gauge.addEventListener('pointercancel',release);
+  /* background drag: grab anywhere empty in the hero and drag sideways, same as the needle (right = sharp, left = flat).
+     A drag across about a third of the screen is a full 100 cents. On release it springs back to in tune, like a plucked string.
+     On phones vertical drags stay scrolling (touch-action: pan-y), only sideways drags tune. */
+  var bgId=null,bgX=0,bgC=0,bgMoved=false;
+  hero.addEventListener('pointerdown',function(e){if(reduce||e.button>0||e.target.closest('a,button,.tuner,input'))return;bgId=e.pointerId;bgX=e.clientX;bgC=curC();bgMoved=false});
+  hero.addEventListener('pointermove',function(e){if(bgId!==e.pointerId)return;var dx=e.clientX-bgX;
+    if(!bgMoved){if(Math.abs(dx)<6)return;bgMoved=true;manual=true;held=false;try{hero.setPointerCapture(e.pointerId)}catch(_){}document.body.classList.add('dragged','bgdrag')}
+    var c=Math.max(-100,Math.min(100,bgC+dx/(W*0.35)*100));sgn=c<0?-1:1;d=Math.abs(c)/100;v=0});
+  function bgEnd(e){if(bgId!==e.pointerId)return;bgId=null;document.body.classList.remove('bgdrag');if(bgMoved){manual=false;held=false;v=0}}
+  hero.addEventListener('pointerup',bgEnd);hero.addEventListener('pointercancel',bgEnd);
 
   // scroll-lit about text
   var lit=document.getElementById('lit'),lts=[];
@@ -1342,7 +1435,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function page(h){h=(h||'').replace(/^#/,'');return h==='about'||h==='ergoscan'||h==='shleep'||h==='stuview'?h:(h===''||h==='work'?'home':null)}
   var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),path=document.createElementNS(NS,'path'),busy=false;
   svg.id='ptr';svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path.setAttribute('fill','#1d12b5');svg.appendChild(path);document.body.appendChild(svg);
-  function inE(t){return t*t*t}function outE(t){return 1-Math.pow(1-t,3)}
+  function inE(t){return 1-Math.pow(1-t,2)} /* ease-out: the sheet moves right after the click (was t*t*t, which barely moved for the first 0.2s) */function outE(t){return 1-Math.pow(1-t,3)}
   /* in: the top edge rises as a dome, then flattens at the top. out: the bottom edge rises as a dome and leaves through the top */
   function shape(k,t){var a,e,c;if(t<.5){a=inE(t*2);e=100-50*a;c=100-100*a}else{a=outE((t-.5)*2);e=50-50*a;c=0}
     return k?'M0 0 V'+e.toFixed(2)+' Q50 '+c.toFixed(2)+' 100 '+e.toFixed(2)+' V0 Z':'M0 100 V'+e.toFixed(2)+' Q50 '+c.toFixed(2)+' 100 '+e.toFixed(2)+' V100 Z'}
@@ -1354,6 +1447,33 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     run(0,620,function(){location.hash=href==='#'?'':href;if(href==='#')history.replaceState(null,'',location.pathname+location.search);
       setTimeout(function(){run(1,620,function(){svg.classList.remove('on');path.setAttribute('d','');busy=false})},90)})},true);
 })();
+</script>
+<script>
+// --vw: viewport width without the scrollbar (100vw includes it on Windows), used to place the corner speaker next to the tuner
+(function(){var r=document.documentElement;function sv(){r.style.setProperty('--vw',r.clientWidth+'px')}sv();addEventListener('resize',sv)})();
+</script>
+<script>
+// ErgoScan TestFlight pill: on a computer the TestFlight page can't install anything, so the pill scrolls down to the QR code instead (phones open TestFlight)
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.tfpill');if(!a)return;
+  if(matchMedia('(max-width:700px),(hover:none) and (pointer:coarse)').matches)return;
+  var box=document.querySelector('#ergoscanPage .tf');if(!box)return;e.preventDefault();
+  box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  var b=box.querySelector('a');if(b)setTimeout(function(){b.focus({preventScroll:true})},600)});
+</script>
+<script>
+// skip link: hash routes would treat #main as an unknown page, so move focus by script to the current page's content
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.skip');if(!a)return;e.preventDefault();
+  var pg=['aboutPage','ergoscanPage','shleepPage','stuviewPage'].map(function(i){return document.getElementById(i)}).filter(function(el){return el&&!el.hidden})[0],t;
+  if(!pg){t=document.querySelector('#work h2');if(window.__snapToWork)window.__snapToWork();else document.getElementById('work').scrollIntoView()}
+  else t=pg.querySelector('.cs-title,.abh,h1,h2');
+  if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:!pg});if(pg)t.scrollIntoView({block:'center'})}});
+</script>
+<script>
+// case studies: "N min read" under the title, counted from the page text (about 220 words a minute), so it stays right when the copy changes
+(function(){['ergoscanPage','shleepPage','stuviewPage'].forEach(function(id){var pg=document.getElementById(id);if(!pg)return;
+  var c=pg.cloneNode(true);c.querySelectorAll('nav,script,style,.cs-next,.mph').forEach(function(n){n.remove()});
+  var w=(c.textContent.match(/[A-Za-z0-9']+/g)||[]).length,m=Math.max(1,Math.round(w/220)),t=pg.querySelector('.cs-title');if(!t)return;
+  var p=document.createElement('p');p.className='rt';p.textContent=m+' min read';t.insertAdjacentElement('afterend',p)})})();
 </script>
 <script>
 // case studies: click (or Enter) on a show photo or the poster opens it large; click anywhere, the close button or Esc closes it
@@ -1411,6 +1531,24 @@ async function start() {
   if (!ly) return; // no WebGL: keep the plain photo
   box.classList.add('ly-on');
   const tip = document.createElement('div'); tip.className = 'ly-tip';
+  /* desktop: keep the band clear of the menu links. 0.44 is the default; on wide screens the canvas moves, so the band could
+     run over WORK. Pick the nearest anchor (0.3 to 0.6) whose band is at least 36px away from every link. */
+  const navLinks = [...document.querySelectorAll('nav .r > a, nav .r > button')];
+  const pickAnchor = () => {
+    if (!matchMedia('(min-width:900px)').matches) { tip.style.left = ''; return; }
+    const r = box.getBoundingClientRect(); if (!r.width) return;
+    const spans = navLinks.map(a => a.getBoundingClientRect()).filter(q => q.width);
+    let best = 0.44;
+    for (let i = 0; i <= 60; i++) {
+      const a = 0.44 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.005;
+      if (a < 0.3 || a > 0.6) continue;
+      const x = r.left + a * r.width;
+      if (spans.every(q => x < q.left - 36 || x > q.right + 36)) { best = a; break; }
+    }
+    ly.update({ anchor: best }); tip.style.left = (best * 100) + '%';
+  };
+  let anchorT; new ResizeObserver(() => { clearTimeout(anchorT); anchorT = setTimeout(pickAnchor, 120); }).observe(box); /* also runs once the About page is shown and the box has a size */
+  setTimeout(pickAnchor, 200); addEventListener('hashchange', () => setTimeout(pickAnchor, 200));
   // desktop: heading lines up with the card's top edge; the hint sits under the card, and the bio's last line ends on the hint's line
   const lastP = document.querySelector('#aboutPage .bio p:last-child'), wide = matchMedia('(min-width:900px)');
   const heading = document.querySelector('#aboutPage .abh');
