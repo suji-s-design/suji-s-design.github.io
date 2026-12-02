@@ -286,6 +286,11 @@ body.hint .tuner.dev{animation:none}
 
 /* header */
 .csh{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+/* the hero dot grid, echoed still and faint in the top-right corner of the blue page headers (case studies, About), so every page feels part of the same site (portfolio review 2026-11-30) */
+.csh::before,.ab::before{content:"";position:absolute;top:0;right:0;width:min(62vw,900px);height:min(78vh,720px);pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(205,215,255,.55) 0 1.7px,transparent 2.3px);background-size:30px 30px;background-position:right 15px top 15px;-webkit-mask-image:radial-gradient(ellipse at 100% 0%,#000 0%,rgba(0,0,0,.55) 30%,transparent 70%);mask-image:radial-gradient(ellipse at 100% 0%,#000 0%,rgba(0,0,0,.55) 30%,transparent 70%);filter:blur(.5px)}
+.csh>.in,.ab>.in{position:relative;z-index:1}
+.ab>nav{z-index:6} /* About: the menu always sits above the lanyard band and card, so WORK/ABOUT stay readable and clickable while the card swings */
+@media(max-width:700px){.csh::before,.ab::before{background-size:24px 24px;width:90vw;height:420px}}
 .csh .in{padding-top:clamp(96px,14vh,140px);padding-bottom:clamp(48px,8vh,88px)}
 .csh .back{display:inline-block;font:400 13px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:28px}
 .csh .back:hover{color:var(--y)}
@@ -295,6 +300,7 @@ body.hint .tuner.dev{animation:none}
 .csh h1.cs-title{color:#fff;white-space:normal;font-weight:600;letter-spacing:-.025em;line-height:1;font-size:clamp(36px,5vw,68px);max-width:15ch;margin:0 0 22px}
 .csh .rt{margin:-8px 0 16px;font-size:14px;color:rgba(255,255,255,.75)} /* "6 min read", counted from the page text by script */
 .csh-sub{margin:0 0 clamp(32px,5vh,48px);font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:rgba(255,255,255,.82);max-width:34em}
+.csh-sub:has(+ .csh-out){margin-bottom:16px}.csh-out{margin:0 0 clamp(32px,5vh,48px);font-size:15px;line-height:1.5;color:#fff;max-width:40em}.csh-out b{display:inline-block;margin-right:8px;padding:.1em .7em;border:1px solid rgba(255,255,255,.6);border-radius:999px;font-size:13px;font-weight:500} /* short outcome near the top (INTR3006 brief) */
 .csh .cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
 .csh .cs-meta .k{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.6);margin:0 0 6px}
 .csh .cs-meta .v{font-size:15px;line-height:1.5;margin:0;color:#fff}
@@ -426,8 +432,8 @@ body.hint .tuner.dev{animation:none}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-cta h2{font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,56px);margin:0 0 10px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-cta p{color:var(--body);margin:0 0 28px;font-size:16px}
 /* ErgoScan TestFlight beta: a pill in the blue header, and a "try it" block with a QR code before the CTA (QR only on desktop) */
-#ergoscanPage .tfpill{display:inline-block;margin-top:22px;padding:.6em 1.1em;border:1.5px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;transition:color var(--hover),background-color var(--hover),border-color var(--hover),transform .16s var(--ease-out)}
-@media(hover:hover){#ergoscanPage .tfpill:hover{background:var(--y);color:#0a0a0a;border-color:#0a0a0a}}#ergoscanPage .tfpill:active{transform:scale(.97)}
+:is(#ergoscanPage,#shleepPage) .tfpill{display:inline-block;margin-top:22px;padding:.6em 1.1em;border:1.5px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;transition:color var(--hover),background-color var(--hover),border-color var(--hover),transform .16s var(--ease-out)}
+@media(hover:hover){:is(#ergoscanPage,#shleepPage) .tfpill:hover{background:var(--y);color:#0a0a0a;border-color:#0a0a0a}}:is(#ergoscanPage,#shleepPage) .tfpill:active{transform:scale(.97)}
 #ergoscanPage .tf{display:flex;align-items:center;justify-content:center;gap:clamp(28px,4vw,56px);max-width:760px;margin:clamp(72px,10vh,110px) auto 0;padding:clamp(28px,4vw,40px);border:1px solid #0a0a0a;border-radius:20px}
 #ergoscanPage .tf-qr{width:150px;height:150px;flex:none;padding:10px;background:#fff;border:1px solid #0a0a0a;border-radius:14px;image-rendering:pixelated}
 #ergoscanPage .tf h2{font-weight:600;letter-spacing:-.025em;font-size:clamp(26px,3vw,38px);margin:0 0 10px}
@@ -452,6 +458,7 @@ body.hint .tuner.dev{animation:none}
 #ergoscanPage .ds2-score b{display:block;font-size:15px;font-weight:600;color:#0a0a0a}
 #ergoscanPage .ds2-score span{font-size:13px;color:var(--soft)}
 #ergoscanPage .ds2-why{margin:16px 0 0;padding-left:1.1em;font-size:14px;line-height:1.6;color:var(--body)}#ergoscanPage .ds2-why li+li{margin-top:4px}
+#ergoscanPage .ai-list{margin-top:4px}#ergoscanPage .ai-list b{font-weight:600;color:#0a0a0a}
 #ergoscanPage .ds2-foot{margin:24px 0 0;font-size:14px;line-height:1.6;color:var(--body)}
 #ergoscanPage .ds2-brand{margin-right:8px;white-space:nowrap}#ergoscanPage .ds2-brand i{margin-right:4px}
 @media(max-width:820px){#ergoscanPage .ds2{grid-template-columns:1fr}#ergoscanPage .ds2-phones{max-width:420px}}
@@ -603,6 +610,7 @@ body.hint .tuner.dev{animation:none}
         <p class="award"><span>RGD Student Award 2026</span>Honourable Mention</p>
         <h1 class="cs-title">Turning a desk scan into posture fixes anyone can make</h1>
         <p class="csh-sub">ErgoScan is an iOS app that measures your workspace with AR and analyzes it with AI, so you can fix your setup yourself. No expert, no cost.</p>
+        <p class="csh-out"><b>Outcome</b> About 20 visitors tried it at our year-end show. It won an RGD Student Award Honourable Mention, and it&rsquo;s now in beta on TestFlight.</p>
         <div class="cs-meta">
           <div><p class="k">Role</p><p class="v">UX/UI design &middot; <span style="white-space:nowrap">Design system</span> &middot; <span style="white-space:nowrap">Front-end prototype</span></p></div>
           <div><p class="k">Team</p><p class="v">Team of 2<br>with Diana Amriyeva</p></div>
@@ -685,6 +693,12 @@ body.hint .tuner.dev{animation:none}
           <p class="ds2-foot"><span class="ds2-brand"><i style="background:#6B6EE3"></i><i style="background:#A8A9F5"></i><i style="background:#5DBBB3"></i></span>Brand purple, lavender and teal. Gabarito for the wordmark, SF Pro for UI text. Corner radius 10 to 24, plus pill.</p>
         </div>
       </div>
+
+      <h3 class="cs-h3">How I used AI</h3>
+      <ul class="cs-list ai-list">
+        <li><b>Claude Code</b> helped me build the front end in Xcode (SwiftUI and ARKit) and drafted the first screens in code. I refined every screen in the prototype.</li>
+        <li><b>What I changed:</b> the AI used our brand purple for the score. I changed it to status colors (green, yellow, red), so the color tells you how your setup is doing, not just what brand it is.</li>
+      </ul>
     </section>
 
     <!-- TESTING -->
@@ -872,9 +886,10 @@ body.hint .tuner.dev{animation:none}
         <div class="cs-meta">
           <div><p class="k">Role</p><p class="v">UI design</p></div>
           <div><p class="k">Team</p><p class="v">Team of 4 with Sabrina Huffman, Shivalika Reddy, Rebecca Parvaneh</p></div>
-          <div><p class="k">Event</p><p class="v">FigBuild 2026</p></div>
+          <div><p class="k">Event</p><p class="v">FigBuild 2026<br>4 days</p></div>
           <div><p class="k">Type</p><p class="v">Speculative concept<br>Mobile app</p></div>
         </div>
+        <a class="tfpill" href="https://www.figma.com/proto/i2NL2tQ0N5Xx4zlnZYXzhg/Prototype?node-id=0-1&amp;t=jLJyJbOOBFkG9t6t-1" target="_blank" rel="noopener">Try the Figma prototype <span aria-hidden="true">&nearr;</span></a>
       </div>
       <figure class="csh-phone">
         <div class="device"><div class="media phone" data-src="images/shleep/demo.mp4?v=2" data-ratio="600/1300" data-type="video"><span class="mph"><b>demo.mp4</b>Prototype walkthrough</span></div></div>
@@ -887,7 +902,7 @@ body.hint .tuner.dev{animation:none}
 <div class="in cs">
   <div class="cs-layout">
     <nav class="toc" aria-label="Sections">
-      <a href="#sl-problem">Problem</a><a href="#sl-role">My role</a><a href="#sl-concept">Concept</a><a href="#sl-solution">Solution</a><a href="#sl-care">Care</a>
+      <a href="#sl-problem">Problem</a><a href="#sl-role">My role</a><a href="#sl-concept">Concept</a><a href="#sl-solution">Solution</a><a href="#sl-care">Care</a><a href="#sl-reflection">Reflection</a>
     </nav>
     <div class="cs-main">
 
@@ -909,7 +924,7 @@ body.hint .tuner.dev{animation:none}
       <p class="cs-eyebrow">My role</p>
       <div class="cs-two">
         <ul class="cs-list">
-          <li>Set the visual style of the app: type, spacing, card design and corner radius. I defined these rules as I designed, so every screen stayed consistent during a fast design-a-thon.</li>
+          <li>Set the visual style of the app: type, spacing, card design and corner radius. I defined these as I designed the screens.</li>
           <li>Designed many of the app screens, and helped shape the flow while designing them.</li>
           <li>Ideation, together with the team.</li>
         </ul>
@@ -984,6 +999,22 @@ body.hint .tuner.dev{animation:none}
         <div class="cs-card"><h3>Privacy</h3><p>No third-party data sharing. All sleep and body data stays on your device, protected by Face ID or a password, and you can delete it any time.</p></div>
         <div class="cs-card"><h3>Content</h3><p>Dream imagery is checked before it reaches you. Violence, trauma and explicit content are never generated. Built dreams are limited to 2 a month to protect natural sleep, and you can stop or change a dream at any point.</p></div>
         <div class="cs-card"><h3>Wellbeing</h3><p>If signs of distress show up in your sleep data, the app offers a gentle check-in. It is not a diagnosis, and crisis resources are always one tap away.</p></div>
+      </div>
+    </section>
+
+    <!-- REFLECTION (from Suji's own words in the 11/30 portfolio review) -->
+    <section class="cs-section" id="sl-reflection">
+      <p class="cs-eyebrow">Reflection</p>
+      <h2 class="cs-h2">Four days, four people.</h2>
+      <div class="cs-tldr">
+        <div class="cs-card"><h3>The limits</h3><ul>
+          <li>FigBuild gave us 4 days, as a team of 4.</li>
+          <li>I set the visual style while I designed the screens, so we could move fast and still end with a clickable prototype.</li>
+        </ul></div>
+        <div class="cs-card"><h3>What I'd do differently</h3><ul>
+          <li>Make the data easier to read. Some screens show too much at once.</li>
+          <li>I set the style as I went, without a design system, so type styles and sizes drifted. Next time I'd set up shared styles on day one, even in a 4-day sprint.</li>
+        </ul></div>
       </div>
     </section>
 
@@ -1454,7 +1485,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>
 <script>
 // ErgoScan TestFlight pill: on a computer the TestFlight page can't install anything, so the pill scrolls down to the QR code instead (phones open TestFlight)
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.tfpill');if(!a)return;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#ergoscanPage a.tfpill');if(!a)return;
   if(matchMedia('(max-width:700px),(hover:none) and (pointer:coarse)').matches)return;
   var box=document.querySelector('#ergoscanPage .tf');if(!box)return;e.preventDefault();
   box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
@@ -1517,13 +1548,18 @@ async function start() {
     g.fillText('TORONTO', 84, 1330);
     g.fillStyle = '#1d12b5'; g.beginPath(); g.arc(W - 120, 1318, 22, 0, Math.PI * 2); g.fill();
   });
-  // band: black with the name repeating in white (the About page is blue, so a blue band would disappear)
+  // band: black (the About page is blue, so a blue band would disappear)
   const sc = document.createElement('canvas'); sc.width = 1400; sc.height = 140;
   const s = sc.getContext('2d'); s.fillStyle = '#0a0a0a'; s.fillRect(0, 0, 1400, 140);
   s.fillStyle = '#fff'; s.font = "500 58px 'DM Mono', monospace"; s.textBaseline = 'middle'; s.textAlign = 'center';
-  s.fillText('SUJI SHIN  \u00b7  PRODUCT DESIGNER  \u00b7', 700, 74);
+  // band text (2026-12-02): on desktop the band runs up past the menu, and the white letters made the menu hard to read.
+  // So desktop shows only "DESIGNER  ·" once, at the card end (strapRepeat:false keeps the rest of the band plain black);
+  // phones, where the band never reaches the menu, keep the full repeating text.
+  const bandWide = matchMedia('(min-width:900px)').matches, bandFull = 'SUJI SHIN  \u00b7  PRODUCT DESIGNER  \u00b7';
+  if (bandWide) { s.textAlign = 'right'; s.fillText('\u00b7', 700 + s.measureText(bandFull).width / 2, 74); } /* desktop: only the dot, in the same spot it had at the end of the full text */
+  else s.fillText(bandFull, 700, 74);
   const ly = mountLanyard(box, {
-    frontImage: front, backImage: back, strapImage: sc.toDataURL('image/png'),
+    frontImage: front, backImage: back, strapImage: sc.toDataURL('image/png'), strapRepeat: !matchMedia('(min-width:900px)').matches,
     strapColor: '#0a0a0a', cardColor: '#ffffff', finish: 'glossy', metal: 'silver',
     size: matchMedia('(min-width:900px)').matches ? 0.6 : 0.62, anchor: matchMedia('(min-width:900px)').matches ? 0.44 : 'center', /* desktop: card on the right, a little in from the menu's right end */ strapLength: 0.2, /* keep 0.6 and 0.2 in sync with SIZE and STRAP above */ cornerRadius: 0.35,
     onHover: on => document.body.classList.toggle('lyhov', on)

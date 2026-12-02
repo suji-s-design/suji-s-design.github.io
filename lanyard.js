@@ -712,6 +712,7 @@ const DEFAULTS = {
   anchor: 'center',
   strapLength: 0.5,
   strapImage: undefined,
+  strapRepeat: true, // site addition: false draws the strap image once, at the card end, and the rest of the band stays plain
   strapColor: '#111111',
   strapWidth: 0.65,
   metal: 'silver',
@@ -879,6 +880,7 @@ export function mountLanyard(container, options = {}) {
   const repaintStrap = () => {
     const s = settings;
     tileRatio = paintStrap(strapCanvas, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]));
+    strapTexture.wrapT = s.strapRepeat === false ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; // site addition
     weave.repeat.set(2, 2 * tileRatio);
     strapTexture.dispose();
     strapTexture.needsUpdate = true;
