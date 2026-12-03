@@ -149,6 +149,7 @@ html.hascur .card .ph,html.hascur .card .ph *{cursor:none!important}
 .tile{position:relative;overflow:hidden}.tile span{position:relative;z-index:1}
 .tile img{position:absolute;right:4%;bottom:0;height:92%;width:auto;pointer-events:none;transform-origin:50% 100%;transition:transform .3s var(--ease-out)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tile:hover img{transform:translateY(-6px) rotate(-3deg)}} /* the character lifts and tilts a little on hover */
+@media(prefers-reduced-motion:no-preference){.tile.pop{transform:translateY(-4px)}.tile.pop img{transform:translateY(-6px) rotate(-3deg)}} /* phones have no hover: the same lift plays when a tile scrolls into view and on tap */
 @media(min-width:701px){.tile{aspect-ratio:1/.8}}
 @media(max-width:700px){.tile{min-height:180px}.tile img{height:96%}}
 @media(max-width:700px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:auto;min-height:110px}}
@@ -1472,6 +1473,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   /* the menu WORK link glides like "See my work" when Home is already open (it used to jump); on other pages it keeps the page transition */
   var home=document.getElementById('home');if(!a.classList.contains('seew')&&(!home||home.hidden||e.metaKey||e.ctrlKey||e.shiftKey))return;
   e.preventDefault();if(window.__snapToWork)window.__snapToWork();else document.getElementById('work').scrollIntoView()},true);
+// log-off tiles on phones: no hover, so the character lifts once as each tile comes into view, and again on tap
+(function(){if(!matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function pop(t){t.classList.add('pop');clearTimeout(t._pt);t._pt=setTimeout(function(){t.classList.remove('pop')},650)}
+  var tiles=document.querySelectorAll('.tile');tiles.forEach(function(t){t.addEventListener('pointerdown',function(){pop(t)})});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;setTimeout(function(){pop(t)},350);io.unobserve(t)}})},{threshold:.6});tiles.forEach(function(t){io.observe(t)})}
+})();
 // CONTACT in the menu: glide down to the footer on the page you are on (no hash change, so the page does not switch, and the hero snap stays out of the way)
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.tocontact');if(!a)return;e.preventDefault();window.__noSnap=true;
   document.getElementById('contact').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(function(){window.__noSnap=false},1500);
@@ -1486,7 +1493,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     (function f(now){var t=Math.max(0,Math.min(1,(now-t0)/D));/* rAF time can be a bit earlier than t0; without the clamp the first frame jumped backwards (the bounce) */scrollTo(0,from+(to-from)*ease(t));if(t<1)raf=requestAnimationFrame(f);else{anim=false;last=scrollY}})(t0)}
   function block(e){if(anim)e.preventDefault()}
   addEventListener('wheel',block,{passive:false});addEventListener('touchmove',block,{passive:false});
-  addEventListener('scroll',function(){if(anim||home.hidden)return;var y=scrollY,w=W(),dir=y-last;last=y;
+  /* phones: no auto snap. A finger fling keeps its own momentum after the snap ends and carried the page past the work section (ErgoScan ended up under the top edge), so on touch the sheet just scrolls naturally. See my work still glides. */
+  var touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
+  addEventListener('scroll',function(){if(touch||anim||home.hidden)return;var y=scrollY,w=W(),dir=y-last;last=y;
     if(y<=0||y>=w-1||window.__noSnap)return;
     if(dir>0&&y>w*0.08)go(w);else if(dir<0&&y<w*0.92)go(0)},{passive:true});
 })();
