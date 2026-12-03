@@ -134,15 +134,21 @@ html.hascur .card .ph,html.hascur .card .ph *{cursor:none!important}
 #curv.on{opacity:1;scale:1}
 .rows{list-style:none;margin:0;padding:0;border-top:2px solid #0a0a0a}
 .rows li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 24px;padding:18px 0;border-bottom:1px solid rgba(10,10,10,.18);align-items:baseline}
-.rows b{font-size:clamp(18px,1.9vw,24px);letter-spacing:-.03em}.rows span{font-size:16px}.rows i{font-style:normal;font-family:'DM Mono',ui-monospace,monospace;font-size:13px;text-transform:uppercase;color:rgba(10,10,10,.6)}
-.rows b{grid-column:1/span 6}.rows span{grid-column:7/span 4}.rows i{grid-column:11/span 2;text-align:right} /* same 12 columns as the About top: role under the bio (1-6), organization from the card column (7-10), dates last (11-12) */
+.rows b{font-size:clamp(18px,1.9vw,24px);letter-spacing:-.03em}.rows span{font-size:16px}.rows .rnote{font-style:normal;font-size:15px;line-height:1.5;color:rgba(10,10,10,.65)}.rows i{font-style:normal;font-family:'DM Mono',ui-monospace,monospace;font-size:13px;text-transform:uppercase;color:rgba(10,10,10,.6)}
+.rows b{grid-column:1/span 6}.rows span{grid-column:7/span 4}.rows i{grid-column:11/span 2;text-align:right}@media(min-width:701px){.rows .rnote{grid-column:1/span 6}}@media(min-width:701px){.skills .rows span{grid-column:7/-1}} /* same 12 columns as the About top: role under the bio (1-6), organization from the card column (7-10), dates last (11-12) */
 @media(max-width:700px){.rows li{grid-template-columns:1fr}.rows b,.rows span,.rows i{grid-column:auto;text-align:left}}
-.off{padding-block:clamp(56px,9vh,100px) 40px}
+.off{padding-block:clamp(56px,9vh,100px) clamp(80px,12vh,120px)} /* more room before the footer (was 40px) */
 .off h2{font-size:clamp(20px,2.2vw,28px);letter-spacing:-.05em;text-transform:none;line-height:1}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{border:2px solid #0a0a0a;border-radius:20px;padding:20px;aspect-ratio:1/.55;display:flex;flex-direction:column;justify-content:space-between;transition:background var(--hover),transform .25s var(--ease-out)}
 .tile span{font-weight:600;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.04em}.tile i{font-style:normal;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;text-transform:uppercase}
-@media(hover:hover){.tile:hover{background:var(--y);transform:translateY(-4px)}}
+@media(hover:hover){.tile:hover{transform:translateY(-4px)}}
+/* About "When I log off" tiles with Suji's AI-made clay characters (2026-12-02). Images are on pure white, the tile stays white (no yellow hover, it would show the image box); hover only lifts */
+.tile{position:relative;overflow:hidden}.tile span{position:relative;z-index:1}
+.tile img{position:absolute;right:4%;bottom:0;height:92%;width:auto;pointer-events:none;transform-origin:50% 100%;transition:transform .3s var(--ease-out)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tile:hover img{transform:translateY(-6px) rotate(-3deg)}} /* the character lifts and tilts a little on hover */
+@media(min-width:701px){.tile{aspect-ratio:1/.8}}
+@media(max-width:700px){.tile{min-height:180px}.tile img{height:96%}}
 @media(max-width:700px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:auto;min-height:110px}}
 body.pg-about .snd.corner{display:flex}
 .tuner.dev{width:min(270px,calc(100% - 32px));padding:22px 14px 10px;display:flex;flex-direction:column;gap:8px;grid-template-columns:none;border-radius:14px;background:#d6dade;border:1.5px solid #0a0a0a;box-shadow:inset 0 1px 0 #fff,0 14px 40px rgba(8,0,90,.4)}
@@ -220,8 +226,8 @@ html.hascur a[data-copy]{cursor:none!important}
 .soon span{font:500 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;background:#fff;border:1px solid #0a0a0a;border-radius:999px;padding:.4em 1em;color:#0a0a0a}
 /* About tiles: "WIP" tag on hover */
 .tile{position:relative}
-.tile::after{content:"WIP";position:absolute;top:16px;right:16px;font:500 11px 'DM Mono',ui-monospace,monospace;letter-spacing:.06em;background:#0a0a0a;color:#fff;border-radius:999px;padding:.35em .8em;opacity:0;transform:translateY(-4px);transition:opacity var(--beat),transform var(--beat)}
-@media(hover:hover){.tile:hover::after{opacity:1;transform:none}}
+
+@media(hover:hover){}
 /* Hero to work: the blue hero scrolls away normally, trailing one soft blue wave over the flat white section */
 /* hero to work: the hero stays put and the white work section slides up over it like a sheet (and snaps the rest of the way), while the hero dims a little underneath */
 #home .hero{position:sticky;top:var(--heroTop,0px);z-index:0}
@@ -295,12 +301,12 @@ body.hint .tuner.dev{animation:none}
 .csh .back{display:inline-block;font:400 13px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:28px}
 .csh .back:hover{color:var(--y)}
 .csh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(32px,6vw,96px);align-items:center}
-.award{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.award{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 22px;font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:#fff}
 .award span{background:var(--y);color:#0a0a0a;border:1px solid #0a0a0a;border-radius:999px;padding:.3em .9em;font-weight:500}
 .csh h1.cs-title{color:#fff;white-space:normal;font-weight:600;letter-spacing:-.025em;line-height:1;font-size:clamp(36px,5vw,68px);max-width:15ch;margin:0 0 22px}
-.csh .rt{margin:-8px 0 16px;font-size:14px;color:rgba(255,255,255,.75)} /* "6 min read", counted from the page text by script */
-.csh-sub{margin:0 0 clamp(32px,5vh,48px);font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:rgba(255,255,255,.82);max-width:34em}
-.csh-sub:has(+ .csh-out){margin-bottom:16px}.csh-out{margin:0 0 clamp(32px,5vh,48px);font-size:15px;line-height:1.5;color:#fff;max-width:40em}.csh-out b{display:inline-block;margin-right:8px;padding:.1em .7em;border:1px solid rgba(255,255,255,.6);border-radius:999px;font-size:13px;font-weight:500} /* short outcome near the top (INTR3006 brief) */
+.csh .rt{font-style:normal;color:rgba(255,255,255,.7)}.csh .rt::before{content:"\00b7";margin-right:10px;opacity:.7}@media(max-width:700px){.csh .rt{flex-basis:100%}.csh .rt::before{display:none}} /* phones: read time on its own line under the chips, no leading dot */ /* "6 min read", counted from the page text by script */
+.csh-sub{margin:0 0 clamp(32px,5vh,48px);font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:rgba(255,255,255,.92);max-width:34em}
+.csh-sub:has(+ .csh-out){margin-bottom:16px}.csh-out{margin:0 0 clamp(32px,5vh,48px);font-size:16px;line-height:1.5;color:rgba(255,255,255,.75);max-width:40em}.csh-out span{white-space:nowrap}.csh-out span:not(:last-child)::after{content:"\00b7";margin-left:.55em;opacity:.7} /* dot sticks to the end of the piece before it, so a wrapped line never starts with a dot */.csh-out b{display:inline-block;margin-right:8px;padding:.1em .7em;border:1px solid rgba(255,255,255,.6);border-radius:999px;font-size:13px;font-weight:500} /* short outcome near the top (INTR3006 brief) */
 .csh .cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
 .csh .cs-meta .k{font:400 12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.6);margin:0 0 6px}
 .csh .cs-meta .v{font-size:15px;line-height:1.5;margin:0;color:#fff}
@@ -432,7 +438,8 @@ body.hint .tuner.dev{animation:none}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-cta h2{font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,56px);margin:0 0 10px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-cta p{color:var(--body);margin:0 0 28px;font-size:16px}
 /* ErgoScan TestFlight beta: a pill in the blue header, and a "try it" block with a QR code before the CTA (QR only on desktop) */
-:is(#ergoscanPage,#shleepPage) .tfpill{display:inline-block;margin-top:22px;padding:.6em 1.1em;border:1.5px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;transition:color var(--hover),background-color var(--hover),border-color var(--hover),transform .16s var(--ease-out)}
+:is(#ergoscanPage,#shleepPage) .tfpill{display:inline-block;margin-top:36px;padding:.6em 1.1em;border:1.5px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;transition:color var(--hover),background-color var(--hover),border-color var(--hover),transform .16s var(--ease-out)}
+@media(max-width:700px){:is(#ergoscanPage,#shleepPage) .tfpill{margin-top:28px}} /* gap from the meta row: the pill is an action, not part of the info */
 @media(hover:hover){:is(#ergoscanPage,#shleepPage) .tfpill:hover{background:var(--y);color:#0a0a0a;border-color:#0a0a0a}}:is(#ergoscanPage,#shleepPage) .tfpill:active{transform:scale(.97)}
 #ergoscanPage .tf{display:flex;align-items:center;justify-content:center;gap:clamp(28px,4vw,56px);max-width:760px;margin:clamp(72px,10vh,110px) auto 0;padding:clamp(28px,4vw,40px);border:1px solid #0a0a0a;border-radius:20px}
 #ergoscanPage .tf-qr{width:150px;height:150px;flex:none;padding:10px;background:#fff;border:1px solid #0a0a0a;border-radius:14px;image-rendering:pixelated}
@@ -580,7 +587,16 @@ body.hint .tuner.dev{animation:none}
 <section class="xp"><div class="in">
   <h2><span>Experience</span></h2>
   <ul class="rows">
-    <li><b>Student Researcher, Interaction &amp; Digital Design</b><span>George Brown Polytechnic &middot; Brain Tool Kit Project</span><i>2026–Present</i></li>
+    <li><b>Student Researcher, Interaction &amp; Digital Design</b><span>George Brown Polytechnic &middot; Brain Tool Kit Project</span><i>2026–Present</i><em class="rnote">Sole designer on a client app redesign: research, user flows, UI and the design system.</em></li>
+  </ul>
+</div></section>
+<section class="xp skills"><div class="in">
+  <h2><span>Skills</span></h2>
+  <ul class="rows">
+    <li><b>Product design</b><span>Figma and FigJam, user flows, wireframing, prototyping, design systems</span></li>
+    <li><b>Research</b><span>Usability testing (think-aloud), surveys, competitive analysis</span></li>
+    <li><b>Prototyping in code</b><span>Claude Code, Codex, GitHub, HTML and CSS</span></li>
+    <li><b>Graphics &amp; motion</b><span>Illustrator, InDesign, Photoshop, After Effects, TouchDesigner</span></li>
   </ul>
 </div></section>
 <section class="xp"><div class="in">
@@ -598,7 +614,7 @@ body.hint .tuner.dev{animation:none}
 </div></section>
 <section class="off"><div class="in">
   <h2>When I log off, I like to *</h2>
-  <div class="tiles"><div class="tile"><span>Sing</span><i></i></div><div class="tile"><span>Play piano</span><i></i></div><div class="tile"><span>Pet my cats</span><i></i></div></div>
+  <div class="tiles"><div class="tile"><span>Sing karaoke</span><img src="images/about/sing.jpg" alt="A clay-style 3D character of Suji singing into a microphone" loading="lazy"></div><div class="tile"><span>Play piano</span><img src="images/about/piano.jpg" alt="A clay-style 3D character of Suji playing an upright piano" loading="lazy"></div><div class="tile"><span>Cuddle my cats</span><img src="images/about/cats.jpg" alt="A clay-style 3D character of Suji hugging her two cats" loading="lazy"></div></div>
 </div></section>
 </div>
 <div id="ergoscanPage" hidden>
@@ -610,12 +626,12 @@ body.hint .tuner.dev{animation:none}
         <p class="award"><span>RGD Student Award 2026</span>Honourable Mention</p>
         <h1 class="cs-title">Turning a desk scan into posture fixes anyone can make</h1>
         <p class="csh-sub">ErgoScan is an iOS app that measures your workspace with AR and analyzes it with AI, so you can fix your setup yourself. No expert, no cost.</p>
-        <p class="csh-out"><b>Outcome</b> About 20 visitors tried it at our year-end show. It won an RGD Student Award Honourable Mention, and it&rsquo;s now in beta on TestFlight.</p>
+        <p class="csh-out"><span>About 20 visitors tried it</span> <span>RGD Honourable Mention</span> <span>Beta on TestFlight</span></p>
         <div class="cs-meta">
           <div><p class="k">Role</p><p class="v">UX/UI design &middot; <span style="white-space:nowrap">Design system</span> &middot; <span style="white-space:nowrap">Front-end prototype</span></p></div>
           <div><p class="k">Team</p><p class="v">Team of 2<br>with Diana Amriyeva</p></div>
           <div><p class="k">Timeline</p><p class="v">2026<br>4 weeks</p></div>
-          <div><p class="k">Built with</p><p class="v">SwiftUI, ARKit<br>OpenAI API</p></div>
+          <div><p class="k">Built with</p><p class="v">Xcode, SwiftUI, ARKit<br>OpenAI API</p></div>
         </div>
         <a class="tfpill" href="https://testflight.apple.com/join/6mm6P5Ch" target="_blank" rel="noopener">Try the beta on TestFlight <span class="tf-ext" aria-hidden="true">&nearr;</span><span class="tf-dn" aria-hidden="true">&darr;</span></a>
       </div>
@@ -1435,7 +1451,10 @@ if(!location.hash||location.hash==='#'){scrollTo(0,0);addEventListener('load',fu
 // keep the fixed tuner in <body>, above every section
 (function(){var t=document.getElementById('tuner');if(t&&t.parentNode!==document.body)document.body.appendChild(t)})();
 // See my work: same glide as the scroll snap (falls back to a plain jump)
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.seew');if(!a)return;e.preventDefault();if(window.__snapToWork)window.__snapToWork();else document.getElementById('work').scrollIntoView()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.seew, nav a[href="#work"]');if(!a)return;
+  /* the menu WORK link glides like "See my work" when Home is already open (it used to jump); on other pages it keeps the page transition */
+  var home=document.getElementById('home');if(!a.classList.contains('seew')&&(!home||home.hidden||e.metaKey||e.ctrlKey||e.shiftKey))return;
+  e.preventDefault();if(window.__snapToWork)window.__snapToWork();else document.getElementById('work').scrollIntoView()},true);
 // CONTACT in the menu: glide down to the footer on the page you are on (no hash change, so the page does not switch, and the hero snap stays out of the way)
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.tocontact');if(!a)return;e.preventDefault();window.__noSnap=true;
   document.getElementById('contact').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(function(){window.__noSnap=false},1500);
@@ -1504,7 +1523,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 (function(){['ergoscanPage','shleepPage','stuviewPage'].forEach(function(id){var pg=document.getElementById(id);if(!pg)return;
   var c=pg.cloneNode(true);c.querySelectorAll('nav,script,style,.cs-next,.mph').forEach(function(n){n.remove()});
   var w=(c.textContent.match(/[A-Za-z0-9']+/g)||[]).length,m=Math.max(1,Math.round(w/220)),t=pg.querySelector('.cs-title');if(!t)return;
-  var p=document.createElement('p');p.className='rt';p.textContent=m+' min read';t.insertAdjacentElement('afterend',p)})})();
+  var row=pg.querySelector('.award'),p=document.createElement('i');p.className='rt';p.textContent=m+' min read';if(row)row.appendChild(p);else t.insertAdjacentElement('afterend',p)})})(); /* in the chip row above the title, so the title runs straight into the summary */
 </script>
 <script>
 // case studies: click (or Enter) on a show photo or the poster opens it large; click anywhere, the close button or Esc closes it
