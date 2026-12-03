@@ -21,7 +21,8 @@ nav a,nav button{color:#fff;text-decoration:none;font:inherit;background:none;bo
 nav .lg{font-family:'Unbounded','TikTok Sans',Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;letter-spacing:.01em;line-height:1} /* SUJI as a logo: Unbounded, only these four letters are loaded */
 nav .r{display:flex;gap:6px;color:#fff}nav a:hover,nav button:hover{color:var(--y)}nav a.lg:hover{color:var(--pink)} /* the SUJI logo turns pink, the menu links stay yellow */
 nav{max-width:var(--maxw);margin:0 auto}
-@media(max-width:480px){nav{font-size:12px;gap:8px}nav a.lg{white-space:nowrap}nav .r>a,nav .r>button{padding-left:5px;padding-right:5px}} /* four menu items + logo fit on one line on phones */nav a.lg{padding-left:0}@media(min-width:900px){nav{padding-top:28px;font-size:15px}nav .r{gap:22px}}
+@media(max-width:480px){nav{font-size:12px;gap:8px}nav a.lg{white-space:nowrap}nav .r>a,nav .r>button{padding-left:5px;padding-right:5px}} /* four menu items + logo fit on one line on phones */
+@media(max-width:360px){nav{font-size:11px;gap:6px}nav .lg{font-size:16px}nav .r>a,nav .r>button{padding-left:3px;padding-right:3px}} /* very narrow phones (iPhone Display Zoom, 320px): keep SOUND[OFF] on screen */nav a.lg{padding-left:0}@media(min-width:900px){nav{padding-top:28px;font-size:15px}nav .r{gap:22px}}
 .hero .in{min-height:100vh;min-height:100svh;display:flex;flex-direction:column} /* 100vh first for in-app browsers (Instagram, KakaoTalk) that do not know svh; without it the hero collapses and the tuner covers the intro */
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
 #hero{touch-action:pan-y}body.bgdrag,body.bgdrag *{user-select:none;-webkit-user-select:none}
@@ -806,6 +807,14 @@ body.hint .tuner.dev{animation:none}
         <li>Every color comes with words, like &ldquo;Fair setup&rdquo; or &ldquo;Too low&rdquo;, so color is never the only signal.</li>
       </ul>
 
+      <div class="hood">
+        <h3 class="cs-h3">Small details that prevent bad measurements</h3>
+        <ul class="hood-list">
+          <li><b>Measure only when it&rsquo;s ready.</b> Start Measurement stays off until ARKit finds the desk, so people can&rsquo;t measure in the air.</li>
+          <li><b>See what you measure.</b> Each measurement shows two points, a line and the distance, in cm or inches (set in Settings), so people can check it right away.</li>
+        </ul>
+      </div>
+
       <h3 class="cs-h3">Every screen in the flow</h3>
       <div class="cs-gallery">
         <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-start.jpg</b></span></div></div><figcaption>Start</figcaption></figure>
@@ -820,14 +829,6 @@ body.hint .tuner.dev{animation:none}
         <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-good.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-good.jpg</b></span></div></div><figcaption>Good setup</figcaption></figure>
         <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-history.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-history.jpg</b></span></div></div><figcaption>History</figcaption></figure>
         <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-settings.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-settings.jpg</b></span></div></div><figcaption>Settings</figcaption></figure>
-      </div>
-
-      <div class="hood">
-        <h3 class="cs-h3">Small details that prevent bad measurements</h3>
-        <ul class="hood-list">
-          <li><b>Measure only when it&rsquo;s ready.</b> Start Measurement stays off until ARKit finds the desk, so people can&rsquo;t measure in the air.</li>
-          <li><b>See what you measure.</b> Each measurement shows two points, a line and the distance, in cm or inches (set in Settings), so people can check it right away.</li>
-        </ul>
       </div>
     </section>
 
