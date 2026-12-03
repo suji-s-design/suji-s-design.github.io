@@ -22,7 +22,7 @@ nav .lg{font-family:'Unbounded','TikTok Sans',Helvetica,Arial,sans-serif;font-we
 nav .r{display:flex;gap:6px;color:#fff}nav a:hover,nav button:hover{color:var(--y)}nav a.lg:hover{color:var(--pink)} /* the SUJI logo turns pink, the menu links stay yellow */
 nav{max-width:var(--maxw);margin:0 auto}
 @media(max-width:480px){nav{font-size:12px;gap:8px}nav a.lg{white-space:nowrap}nav .r>a,nav .r>button{padding-left:5px;padding-right:5px}} /* four menu items + logo fit on one line on phones */nav a.lg{padding-left:0}@media(min-width:900px){nav{padding-top:28px;font-size:15px}nav .r{gap:22px}}
-.hero .in{min-height:100svh;display:flex;flex-direction:column}
+.hero .in{min-height:100vh;min-height:100svh;display:flex;flex-direction:column} /* 100vh first for in-app browsers (Instagram, KakaoTalk) that do not know svh; without it the hero collapses and the tuner covers the intro */
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
 #hero{touch-action:pan-y}body.bgdrag,body.bgdrag *{user-select:none;-webkit-user-select:none}
 .txt{position:relative;z-index:2;margin-top:auto;padding-bottom:clamp(100px,17vh,190px);pointer-events:none}
@@ -327,7 +327,7 @@ body.hint .tuner.dev{animation:none}
 
 /* body */
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs{padding-top:clamp(40px,6vh,64px);padding-bottom:clamp(64px,10vh,110px)}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #0a0a0a;border-bottom:1px solid var(--line)}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #0a0a0a;border-bottom:1px solid var(--line)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .stats li{padding:22px 16px 22px 0;display:flex;flex-direction:column;gap:6px}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .stats li+li{padding-left:20px;border-left:1px solid var(--line)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .stats b{font-weight:600;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.025em;line-height:1}
@@ -347,6 +347,7 @@ body.hint .tuner.dev{animation:none}
   :is(#ergoscanPage,#shleepPage,#stuviewPage) .toc a.on::before{background:var(--y);border-color:#0a0a0a}
 }
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-section{padding-top:clamp(72px,11vh,120px);scroll-margin-top:24px}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-section+.cs-section{margin-top:clamp(56px,8vh,96px);padding-top:clamp(48px,7vh,80px);border-top:2px solid #0a0a0a} /* sections are marked by the one 2px rule; rules inside a section are 1px */
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-eyebrow{display:inline-block;margin:0 0 20px;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--y);padding:.2em .9em;border-radius:999px;border:1px solid #0a0a0a}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-h2{margin:0 0 clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.05;font-size:clamp(28px,3.4vw,46px);max-width:20ch}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-h3{margin:56px 0 18px;font-weight:600;letter-spacing:-.025em;font-size:clamp(20px,2vw,26px)}
@@ -370,7 +371,7 @@ body.hint .tuner.dev{animation:none}
 
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-two{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start;margin-top:24px}
 @media(max-width:820px){:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-two{grid-template-columns:1fr;gap:20px}}
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-list{margin:0;padding:0;list-style:none;border-top:2px solid #0a0a0a}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-list{margin:0;padding:0;list-style:none;border-top:1px solid #0a0a0a}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-list li{font-size:16px;padding:14px 0;border-bottom:1px solid var(--line);line-height:1.5}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-note{font-size:15px;line-height:1.6;color:var(--body);margin:0;padding-top:14px}
 
@@ -410,7 +411,7 @@ body.hint .tuner.dev{animation:none}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-gallery .dv{flex:0 0 clamp(140px,14vw,176px);scroll-snap-align:start}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .cs-gallery{padding:20px 4px 22px}
 
-:is(#ergoscanPage,#shleepPage,#stuviewPage) .hood-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:2px solid #0a0a0a}
+:is(#ergoscanPage,#shleepPage,#stuviewPage) .hood-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:1px solid #0a0a0a}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .hood-list li{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--body)}
 :is(#ergoscanPage,#shleepPage,#stuviewPage) .hood-list b{color:#0a0a0a;font-weight:600}
 @media(max-width:700px){:is(#ergoscanPage,#shleepPage,#stuviewPage) .hood-list{grid-template-columns:1fr}}
@@ -469,16 +470,19 @@ body.hint .tuner.dev{animation:none}
 #ergoscanPage .ds2-tok thead th{font-size:13px;color:var(--soft);padding-top:0}
 #ergoscanPage .ds2-tok tbody th{color:#0a0a0a;font-weight:500}
 #ergoscanPage .ds2-tok td{font-variant-numeric:tabular-nums}
-#ergoscanPage .ds2 i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.12)}
-#ergoscanPage .ds2-k{margin:28px 0 12px;font-size:13px;font-weight:500;color:var(--soft)}
-#ergoscanPage .ds2-score{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#ergoscanPage .ds2-score li{border:1px solid var(--line);border-radius:14px;padding:14px}
-#ergoscanPage .ds2-score i{display:block;width:100%;height:8px;border-radius:99px;margin:0 0 12px;box-shadow:none}
-#ergoscanPage .ds2-score b{display:block;font-size:15px;font-weight:600;color:#0a0a0a}
-#ergoscanPage .ds2-score span{font-size:13px;color:var(--soft)}
-#ergoscanPage .ds2-why{margin:16px 0 0;padding-left:1.1em;font-size:14px;line-height:1.6;color:var(--body)}#ergoscanPage .ds2-why li+li{margin-top:4px}
+#ergoscanPage .ds2 i,#ergoscanPage .ds2-score i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.2)} /* .2 ring so the white and near-white swatches still show */
+/* row 2: status colors drawn in the same hairline language as the table (no boxes, no rounded cards), then the notes as the page's ruled list */
+#ergoscanPage .ds2-tok{border-top:1px solid #0a0a0a}#ergoscanPage .ds2-tok thead th{padding-top:9px}
+#ergoscanPage .ds2-sys td{color:var(--body)}
+#ergoscanPage .ds2-h{margin:clamp(44px,5vw,64px) 0 14px;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#0a0a0a}
+#ergoscanPage .ds2-score{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;border-top:1px solid #0a0a0a}
+#ergoscanPage .ds2-score li{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+#ergoscanPage .ds2-score i{flex:none;margin:0;align-self:center}
+#ergoscanPage .ds2-score b{font-weight:600;color:#0a0a0a;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ergoscanPage .ds2-score span{color:var(--soft);font-size:14px}
+#ergoscanPage .ds2-notes{border-top:0}
+@media(max-width:700px){#ergoscanPage .ds2-score{grid-template-columns:1fr}}
 #ergoscanPage .ai-list{margin-top:4px}
-#ergoscanPage .ds2-foot{margin:24px 0 0;font-size:14px;line-height:1.6;color:var(--body)}
 #ergoscanPage .ds2-brand{margin-right:8px;white-space:nowrap}#ergoscanPage .ds2-brand i{margin-right:4px}
 @media(max-width:820px){#ergoscanPage .ds2{grid-template-columns:1fr}#ergoscanPage .ds2-phones{max-width:420px;width:100%}}
 @media(max-width:700px),(hover:none) and (pointer:coarse){#ergoscanPage .tf-qr,#ergoscanPage .tf-desk,#ergoscanPage .tf-dn{display:none}#ergoscanPage .tf-mob{display:inline-block}#ergoscanPage .tf-ext{display:inline}#ergoscanPage .tf{text-align:center}}
@@ -602,15 +606,7 @@ body.hint .tuner.dev{animation:none}
     <li><b>Student Researcher, Interaction &amp; Digital Design</b><span>George Brown Polytechnic &middot; Brain Tool Kit Project</span><i>2026–Present</i><em class="rnote">Sole designer on a client app redesign: research, user flows, UI and the design system.</em></li>
   </ul>
 </div></section>
-<section class="xp skills"><div class="in">
-  <h2><span>Skills</span></h2>
-  <ul class="rows">
-    <li><b>Product design</b><span>Figma and FigJam, user flows, wireframing, prototyping, design systems</span></li>
-    <li><b>Research</b><span>Usability testing (think-aloud), surveys, competitive analysis</span></li>
-    <li><b>Prototyping in code</b><span>Claude Code, Codex, GitHub, HTML and CSS</span></li>
-    <li><b>Graphics &amp; motion</b><span>Illustrator, InDesign, Photoshop, After Effects, TouchDesigner</span></li>
-  </ul>
-</div></section>
+
 <section class="xp"><div class="in">
   <h2><span>Education</span></h2>
   <ul class="rows">
@@ -622,6 +618,15 @@ body.hint .tuner.dev{animation:none}
   <h2><span>Awards</span></h2>
   <ul class="rows">
     <li><b>RGD Student Award, Honourable Mention</b><span>Association of Registered Graphic Designers</span><i>2026</i></li>
+  </ul>
+</div></section>
+<section class="xp skills"><div class="in">
+  <h2><span>Skills</span></h2>
+  <ul class="rows">
+    <li><b>Product design</b><span>Figma and FigJam, user flows, wireframing, prototyping, design systems</span></li>
+    <li><b>Research</b><span>Usability testing (think-aloud), surveys, competitive analysis</span></li>
+    <li><b>Prototyping in code</b><span>Claude Code, Codex, GitHub, HTML and CSS</span></li>
+    <li><b>Graphics &amp; motion</b><span>Illustrator, InDesign, Photoshop, After Effects, TouchDesigner</span></li>
   </ul>
 </div></section>
 <section class="off"><div class="in">
@@ -645,10 +650,10 @@ body.hint .tuner.dev{animation:none}
           <div><p class="k">Timeline</p><p class="v">2026<br>4 weeks</p></div>
           <div><p class="k">Built with</p><p class="v">Xcode, SwiftUI, ARKit<br>Apple Foundation Models, OpenAI API, Supabase</p></div>
         </div>
-        <a class="tfpill" href="https://testflight.apple.com/join/6mm6P5Ch" target="_blank" rel="noopener">Try the beta on TestFlight <span class="tf-ext" aria-hidden="true">&nearr;</span><span class="tf-dn" aria-hidden="true">&darr;</span></a>
+        <a class="tfpill" href="https://testflight.apple.com/join/6mm6P5Ch" target="_blank" rel="noopener">Try the beta on TestFlight <span class="tf-ext" aria-hidden="true">&nearr;&#xFE0E;</span><span class="tf-dn" aria-hidden="true">&darr;</span></a>
       </div>
       <figure class="csh-phone">
-        <div class="device"><div class="media phone" data-src="images/ergoscan/demo.mp4?v=2" data-type="video" data-ratio="600/1298"><span class="mph"><b>demo.mp4</b>App walkthrough</span></div></div>
+        <div class="device"><div class="media phone" data-src="images/ergoscan/demo.mp4?v=3" data-type="video" data-ratio="600/1298"><span class="mph"><b>demo.mp4</b>App walkthrough</span></div></div>
         <figcaption>The full flow, recorded on iPhone</figcaption>
       </figure>
     </div>
@@ -687,43 +692,14 @@ body.hint .tuner.dev{animation:none}
       <h2 class="cs-h2">How we got there</h2>
       <ol class="cs-steps">
         <li class="cs-card"><p class="num">01</p><h3>Concept &amp; UX flow</h3><p>We set the flow first: measure, AI analysis, history. Then ergonomic research told us what to measure and what a good setup looks like, and we added a quick assessment step.</p></li>
-        <li class="cs-card"><p class="num">02</p><h3>Lo-fi &amp; design system</h3><p>Lo-fi sketches first, then a design system to build the prototype on.</p></li>
+        <li class="cs-card"><p class="num">02</p><h3>Lo-fi &amp; design system</h3><p>Lo-fi sketches first, then a design system to build the prototype on, and we kept refining it through testing.</p></li>
         <li class="cs-card"><p class="num">03</p><h3>Building it</h3><p>The front end was built in Xcode with SwiftUI and ARKit, with Claude helping on the code.</p></li>
         <li class="cs-card"><p class="num">04</p><h3>User testing</h3><p>Two rounds: classmates at an in-class showcase, then our year-end show, where about 20 visitors tried the app and 5 of them filled out a survey.</p></li>
       </ol>
       <a class="zoom" href="images/ergoscan/ux-flow.jpg" target="_blank" rel="noopener"><div class="media shot" data-src="images/ergoscan/ux-flow.jpg" data-ratio="2600/1341"><span class="mph"><b>ux-flow.jpg</b>UX flow diagram</span></div></a>
-      <p class="cap">UX flow. Open full size &nearr;</p>
-
-      <h3 class="cs-h3">Design system</h3>
-      <p class="cs-body">One set of tokens for color, type and corner radius. Each color has a light and a dark value, so the dark theme came from the same system.</p>
-      <div class="ds2">
-        <div class="ds2-phones">
-          <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start.jpg?v=2" data-ratio="600/1298" data-alt="ErgoScan start screen, light theme"><span class="mph"><b>screen-start.jpg</b></span></div></div><figcaption>Light</figcaption></figure>
-          <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start-dark.jpg?v=2" data-ratio="600/1298" data-alt="ErgoScan start screen, dark theme"><span class="mph"><b>screen-start-dark.jpg</b></span></div></div><figcaption>Dark</figcaption></figure>
-        </div>
-        <div class="ds2-info">
-          <table class="ds2-tok">
-            <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
-            <tbody><tr><th scope="row">Background</th><td><i style="background:#F6F6F9"></i>#F6F6F9</td><td><i style="background:#121215"></i>#121215</td></tr><tr><th scope="row">Card</th><td><i style="background:#FFFFFF"></i>#FFFFFF</td><td><i style="background:#1E1E22"></i>#1E1E22</td></tr><tr><th scope="row">Text</th><td><i style="background:#19191E"></i>#19191E</td><td><i style="background:#F5F5F9"></i>#F5F5F9</td></tr><tr><th scope="row">Text secondary</th><td><i style="background:#666670"></i>#666670</td><td><i style="background:#9999A3"></i>#9999A3</td></tr><tr><th scope="row">Separator</th><td><i style="background:#E5E5EA"></i>#E5E5EA</td><td><i style="background:#333338"></i>#333338</td></tr><tr><th scope="row">Primary</th><td><i style="background:#6B6EE3"></i>#6B6EE3</td><td><i style="background:#7477EA"></i>#7477EA</td></tr><tr><th scope="row">Primary text</th><td><i style="background:#4F52CC"></i>#4F52CC</td><td><i style="background:#A0A2FA"></i>#A0A2FA</td></tr></tbody>
-          </table>
-          <p class="ds2-k">Score colors</p>
-          <ul class="ds2-score">
-            <li><i style="background:#34C759"></i><b>80 to 100</b><span>Excellent setup</span></li>
-            <li><i style="background:#FFC400"></i><b>65 to 79</b><span>Fair setup</span></li>
-            <li><i style="background:#FF3B30"></i><b>0 to 64</b><span>Poor setup</span></li>
-          </ul>
-          <ul class="ds2-why">
-            <li>Each measurement is good (green), a minor issue (orange) or poor (red). Orange keeps red for what really needs attention, so people see what to fix first.</li>
-            <li>Status text uses darker versions of each status color, so it's easier to read on white. The Fair score has a bright yellow ring with dark amber digits.</li>
-            <li>Fixes are in brand purple, so the solution stands apart from the problem.</li>
-            <li>Every color comes with words, like &ldquo;Fair setup&rdquo; or &ldquo;Too low&rdquo;, so color is never the only signal.</li>
-          </ul>
-          <p class="ds2-foot"><span class="ds2-brand"><i style="background:#6B6EE3"></i><i style="background:#A8A9F5"></i><i style="background:#5DBBB3"></i></span>Brand purple, lavender and teal. Gabarito Semibold for the wordmark and headlines, Inter for UI text. Corner radius 10 to 24, plus pill.</p>
-        </div>
-      </div>
+      <p class="cap">UX flow. Open full size &nearr;&#xFE0E;</p>
 
       <h3 class="cs-h3">How I used AI</h3>
-      <p class="cs-body">Scores come from rules based on the CSA Z412-17 office ergonomics guidance, so AI never decides the score. AI only explains each issue and suggests a fix: on the phone with Apple Intelligence, or through OpenAI on older iPhones.</p>
       <ul class="hood-list ai-list">
         <li><b>What AI did:</b> Claude Code helped me build the front end in Xcode (SwiftUI and ARKit) and drafted the first screens in code.</li>
         <li><b>What I changed:</b> I refined every screen. The AI used our brand purple for the score, so I changed it to status colors (green, yellow, red). Now the color tells you how your setup is doing.</li>
@@ -746,7 +722,7 @@ body.hint .tuner.dev{animation:none}
           </div>
           <div class="side after">
             <span class="tag">After</span>
-            <figure class="dv"><div class="device"><div class="media phone" data-alt="Measuring screen distance in ErgoScan" data-src="images/ergoscan/clip-distance.mp4?v=2" data-ratio="540/1168" data-type="video"><span class="mph"><b>clip-distance.mp4</b></span></div></div></figure>
+            <figure class="dv"><div class="device"><div class="media phone" data-alt="Measuring monitor distance in ErgoScan" data-src="images/ergoscan/clip-distance.mp4?v=3" data-ratio="540/1168" data-type="video"><span class="mph"><b>clip-distance.mp4</b></span></div></div></figure>
             <p>A crosshair and a plus button on a full-screen camera. People already know this from iPhone's Measure app, so there's nothing new to learn and fewer misplaced points.</p>
           </div>
         </div>
@@ -763,7 +739,7 @@ body.hint .tuner.dev{animation:none}
           </div>
           <div class="side after">
             <span class="tag">After</span>
-            <figure class="dv"><div class="device"><div class="media phone" data-alt="ErgoScan results" data-src="images/ergoscan/clip-results.mp4?v=2" data-ratio="540/1168" data-type="video"><span class="mph"><b>clip-results.mp4</b></span></div></div></figure>
+            <figure class="dv"><div class="device"><div class="media phone" data-alt="ErgoScan results" data-src="images/ergoscan/clip-results.mp4?v=3" data-ratio="540/1168" data-type="video"><span class="mph"><b>clip-results.mp4</b></span></div></div></figure>
             <p>Each measurement lives in one card, with the problem, a specific fix and why it matters. What needs fixing comes first.</p>
           </div>
         </div>
@@ -781,7 +757,7 @@ body.hint .tuner.dev{animation:none}
           <h3>No tape measure needed.</h3>
           <p class="cs-body">Screen height, eye level, monitor distance and keyboard position, each measured by aiming and tapping. A quick two-question check covers elbows and wrists.</p>
         </div>
-        <div class="phones"><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/clip-measure.mp4?v=2" data-ratio="540/1168" data-type="video"><span class="mph"><b>clip-measure.mp4</b></span></div></div><figcaption>Three measurements</figcaption></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/clip-assess.mp4?v=2" data-ratio="540/1168" data-type="video"><span class="mph"><b>clip-assess.mp4</b></span></div></div><figcaption>Quick assessment</figcaption></figure></div>
+        <div class="phones"><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-eye.jpg?v=1" data-ratio="600/1298" data-alt="ErgoScan measuring eye level, step 2 of 4"><span class="mph"><b>screen-eye.jpg</b></span></div></div><figcaption>Four measurements</figcaption></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-assessment.jpg?v=3" data-ratio="600/1298" data-alt="ErgoScan quick assessment screen"><span class="mph"><b>screen-assessment.jpg</b></span></div></div><figcaption>Quick assessment</figcaption></figure></div>
       </div>
 
       <div class="cs-feature flip">
@@ -790,7 +766,7 @@ body.hint .tuner.dev{animation:none}
           <h3>Know what's wrong first.</h3>
           <p class="cs-body">The score shows how your setup is doing. Anything that needs improvement comes first, with a specific fix and why it matters.</p>
         </div>
-        <div class="phones"><figure class="dv"><div class="device"><div class="media phone" data-alt="ErgoScan results" data-src="images/ergoscan/clip-results.mp4?v=2" data-ratio="540/1168" data-type="video"><span class="mph"><b>clip-results.mp4</b></span></div></div><figcaption>Score and fixes</figcaption></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-good.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-good.jpg</b></span></div></div><figcaption>Good setup</figcaption></figure></div>
+        <div class="phones"><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-fair.jpg?v=1" data-ratio="600/1298" data-alt="ErgoScan results: a fair score of 73 with fixes for viewing height and monitor distance"><span class="mph"><b>screen-fair.jpg</b></span></div></div><figcaption>Score and fixes</figcaption></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-good.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-good.jpg</b></span></div></div><figcaption>Good setup</figcaption></figure></div>
       </div>
 
       <div class="cs-feature">
@@ -799,27 +775,55 @@ body.hint .tuner.dev{animation:none}
           <h3>Watch yourself improve.</h3>
           <p class="cs-body">Every scan is saved, so you can compare setups and see your score change over time.</p>
         </div>
-        <div class="phones"><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-history.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-history.jpg</b></span></div></div><figcaption>History</figcaption></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-settings.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-settings.jpg</b></span></div></div><figcaption>Settings</figcaption></figure></div>
+        <div class="phones"><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-history.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-history.jpg</b></span></div></div><figcaption>History</figcaption></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-settings.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-settings.jpg</b></span></div></div><figcaption>Settings</figcaption></figure></div>
       </div>
+
+      <h3 class="cs-h3">Design system</h3>
+      <p class="cs-body">One set of tokens for color, type and corner radius. Each color has a light and a dark value, so the dark theme came from the same system.</p>
+      <div class="ds2">
+        <div class="ds2-phones">
+          <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start.jpg?v=3" data-ratio="600/1298" data-alt="ErgoScan start screen, light theme"><span class="mph"><b>screen-start.jpg</b></span></div></div><figcaption>Light</figcaption></figure>
+          <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start-dark.jpg?v=3" data-ratio="600/1298" data-alt="ErgoScan start screen, dark theme"><span class="mph"><b>screen-start-dark.jpg</b></span></div></div><figcaption>Dark</figcaption></figure>
+        </div>
+        <div class="ds2-info">
+          <table class="ds2-tok">
+            <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+            <tbody><tr><th scope="row">Background</th><td><i style="background:#F6F6F9"></i>#F6F6F9</td><td><i style="background:#121215"></i>#121215</td></tr><tr><th scope="row">Card</th><td><i style="background:#FFFFFF"></i>#FFFFFF</td><td><i style="background:#1E1E22"></i>#1E1E22</td></tr><tr><th scope="row">Text</th><td><i style="background:#19191E"></i>#19191E</td><td><i style="background:#F5F5F9"></i>#F5F5F9</td></tr><tr><th scope="row">Text secondary</th><td><i style="background:#666670"></i>#666670</td><td><i style="background:#9999A3"></i>#9999A3</td></tr><tr><th scope="row">Separator</th><td><i style="background:#E5E5EA"></i>#E5E5EA</td><td><i style="background:#333338"></i>#333338</td></tr><tr><th scope="row">Primary</th><td><i style="background:#6B6EE3"></i>#6B6EE3</td><td><i style="background:#7477EA"></i>#7477EA</td></tr><tr><th scope="row">Primary text</th><td><i style="background:#4F52CC"></i>#4F52CC</td><td><i style="background:#A0A2FA"></i>#A0A2FA</td></tr></tbody>
+            <tbody class="ds2-sys"><tr><th scope="row">Brand</th><td colspan="2"><span class="ds2-brand"><i style="background:#6B6EE3"></i><i style="background:#A8A9F5"></i><i style="background:#5DBBB3"></i></span>Purple, lavender, teal</td></tr><tr><th scope="row">Type</th><td colspan="2">Gabarito Semibold for the wordmark and headlines, Inter for UI text</td></tr><tr><th scope="row">Corner radius</th><td colspan="2">10 to 24, plus pill</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <h4 class="ds2-h">Status colors</h4>
+      <ul class="ds2-score">
+        <li><i style="background:#34C759"></i><b>80 to 100</b><span>Excellent setup</span></li>
+        <li><i style="background:#FFC400"></i><b>65 to 79</b><span>Fair setup</span></li>
+        <li><i style="background:#FF3B30"></i><b>0 to 64</b><span>Poor setup</span></li>
+      </ul>
+      <ul class="hood-list ds2-notes">
+        <li>Each measurement is green (good), orange (a minor issue) or red (poor). Minor issues get orange, so red only shows up for what really needs fixing.</li>
+        <li>Status text uses darker versions of each status color, so it's easier to read on white. The Fair score has a bright yellow ring with dark amber digits.</li>
+        <li>Fixes are in brand purple, so the solution stands apart from the problem.</li>
+        <li>Every color comes with words, like &ldquo;Fair setup&rdquo; or &ldquo;Too low&rdquo;, so color is never the only signal.</li>
+      </ul>
 
       <h3 class="cs-h3">Every screen in the flow</h3>
       <div class="cs-gallery">
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-start.jpg</b></span></div></div><figcaption>Start</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start-dark.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-start-dark.jpg</b></span></div></div><figcaption>Dark mode</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-height.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-height.jpg</b></span></div></div><figcaption>Viewing height</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-distance.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-distance.jpg</b></span></div></div><figcaption>Monitor distance</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-keyboard.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-keyboard.jpg</b></span></div></div><figcaption>Keyboard position</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-assessment.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-assessment.jpg</b></span></div></div><figcaption>Quick assessment</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-analyzing.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-analyzing.jpg</b></span></div></div><figcaption>Analyzing</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-score.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-score.jpg</b></span></div></div><figcaption>Score</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-improve.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-improve.jpg</b></span></div></div><figcaption>Needs improvement</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-good.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-good.jpg</b></span></div></div><figcaption>Good setup</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-history.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-history.jpg</b></span></div></div><figcaption>History</figcaption></figure>
-        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-settings.jpg?v=2" data-ratio="600/1298"><span class="mph"><b>screen-settings.jpg</b></span></div></div><figcaption>Settings</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-start.jpg</b></span></div></div><figcaption>Start</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-start-dark.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-start-dark.jpg</b></span></div></div><figcaption>Dark mode</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-height.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-height.jpg</b></span></div></div><figcaption>Screen height</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-eye.jpg?v=1" data-ratio="600/1298"><span class="mph"><b>screen-eye.jpg</b></span></div></div><figcaption>Eye level</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-distance.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-distance.jpg</b></span></div></div><figcaption>Monitor distance</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-keyboard.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-keyboard.jpg</b></span></div></div><figcaption>Keyboard position</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-assessment.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-assessment.jpg</b></span></div></div><figcaption>Quick assessment</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-score.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-score.jpg</b></span></div></div><figcaption>Score</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-improve.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-improve.jpg</b></span></div></div><figcaption>Needs improvement</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-good.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-good.jpg</b></span></div></div><figcaption>Good setup</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-history.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-history.jpg</b></span></div></div><figcaption>History</figcaption></figure>
+        <figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-settings.jpg?v=3" data-ratio="600/1298"><span class="mph"><b>screen-settings.jpg</b></span></div></div><figcaption>Settings</figcaption></figure>
       </div>
 
       <div class="hood">
-        <h3 class="cs-h3">Small details that prevent mistakes</h3>
+        <h3 class="cs-h3">Small details that prevent bad measurements</h3>
         <ul class="hood-list">
           <li><b>Measure only when it&rsquo;s ready.</b> Start Measurement stays off until ARKit finds the desk, so people can&rsquo;t measure in the air.</li>
           <li><b>See what you measure.</b> Each measurement shows two points, a line and the distance, in cm or inches (set in Settings), so people can check it right away.</li>
@@ -852,7 +856,6 @@ body.hint .tuner.dev{animation:none}
         <div class="cs-card"><h3>What worked</h3><ul>
           <li>Using a pattern people already know. The crosshair and plus button for measuring feels like the iPhone Measure app, so people knew what to do.</li>
           <li>Testing with real people. Two rounds of testing changed the measuring and results screens.</li>
-          <li>Fixing what testing found. My own very low screen showed as the perfect height, so we added screen height and eye level steps.</li>
         </ul></div>
         <div class="cs-card"><h3>Next steps</h3><ul>
           <li>Show what score range counts as a good setup.</li>
@@ -868,7 +871,7 @@ body.hint .tuner.dev{animation:none}
     </div>
   </div>
 
-  <div class="lineup"><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-assessment.jpg?v=2" data-ratio="600/1298" data-alt="ErgoScan quick assessment screen"><span class="mph"><b>screen-assessment.jpg</b></span></div></div></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-score.jpg?v=2" data-ratio="600/1298" data-alt="ErgoScan analysis score screen"><span class="mph"><b>screen-score.jpg</b></span></div></div></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-improve.jpg?v=2" data-ratio="600/1298" data-alt="ErgoScan improvement tips screen"><span class="mph"><b>screen-improve.jpg</b></span></div></div></figure></div>
+  <div class="lineup"><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-distance.jpg?v=3" data-ratio="600/1298" data-alt="ErgoScan measuring monitor distance"><span class="mph"><b>screen-distance.jpg</b></span></div></div></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-assessment.jpg?v=3" data-ratio="600/1298" data-alt="ErgoScan quick assessment screen"><span class="mph"><b>screen-assessment.jpg</b></span></div></div></figure><figure class="dv"><div class="device"><div class="media phone" data-src="images/ergoscan/screen-score.jpg?v=3" data-ratio="600/1298" data-alt="ErgoScan analysis score screen"><span class="mph"><b>screen-score.jpg</b></span></div></div></figure></div>
 
   <figure class="pull">
     <blockquote>&ldquo;[ErgoScan] clearly explained both the problem and how the design solved it.&rdquo;</blockquote>
@@ -887,7 +890,7 @@ body.hint .tuner.dev{animation:none}
         <li>Tap the button below.</li>
         <li>No TestFlight app? Install it, then come back and tap again.</li>
       </ol>
-      <a class="cs-btn" href="https://testflight.apple.com/join/6mm6P5Ch" target="_blank" rel="noopener">Open in TestFlight &nearr;</a>
+      <a class="cs-btn" href="https://testflight.apple.com/join/6mm6P5Ch" target="_blank" rel="noopener">Open in TestFlight &nearr;&#xFE0E;</a>
     </div>
   </div>
 
@@ -918,7 +921,7 @@ body.hint .tuner.dev{animation:none}
           <div><p class="k">Event</p><p class="v">FigBuild 2026<br>4 days</p></div>
           <div><p class="k">Type</p><p class="v">Speculative concept<br>Mobile app</p></div>
         </div>
-        <a class="tfpill" href="https://www.figma.com/proto/i2NL2tQ0N5Xx4zlnZYXzhg/Prototype?node-id=0-1&amp;t=jLJyJbOOBFkG9t6t-1" target="_blank" rel="noopener">Try the Figma prototype <span aria-hidden="true">&nearr;</span></a>
+        <a class="tfpill" href="https://www.figma.com/proto/i2NL2tQ0N5Xx4zlnZYXzhg/Prototype?node-id=0-1&amp;t=jLJyJbOOBFkG9t6t-1" target="_blank" rel="noopener">Try the Figma prototype <span aria-hidden="true">&nearr;&#xFE0E;</span></a>
       </div>
       <figure class="csh-phone">
         <div class="device"><div class="media phone" data-src="images/shleep/demo.mp4?v=2" data-ratio="600/1300" data-type="video"><span class="mph"><b>demo.mp4</b>Prototype walkthrough</span></div></div>
@@ -1195,7 +1198,7 @@ body.hint .tuner.dev{animation:none}
         <div>
           <h2 class="cs-h2">One page, for the people who could fix it.</h2>
           <p class="cs-body">I summed up the study on one page: the tasks, the results, what participants said, and a recommendation for each issue.</p>
-          <a class="cs-btn" href="images/stuview/report.jpg?v=2" target="_blank" rel="noopener">Open the full report &nearr;</a>
+          <a class="cs-btn" href="images/stuview/report.jpg?v=2" target="_blank" rel="noopener">Open the full report &nearr;&#xFE0E;</a>
         </div>
         <a class="report" href="images/stuview/report.jpg?v=2" target="_blank" rel="noopener"><div class="media shot" data-alt="One-page usability test report for Stu-View" data-src="images/stuview/report.jpg?v=2" data-ratio="2400/3200"><span class="mph"><b>report.jpg</b></span></div></a>
       </div>
